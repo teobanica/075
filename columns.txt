@@ -1,0 +1,23 @@
+Jones-Wenzl recursion, max error:
+  N=3 n=2: 1.1e-16
+  N=3 n=3: 2.2e-16
+  N=3 n=4: 3.3e-16
+  N=4 n=4: 5.6e-16
+  N=5 n=3: 4.4e-16
+Lemma 8.2: min Tr(QD) over unit vectors of K_n, against the bound 1-r/(N-1)
+  N=3 r=1 n=2: dim K_n=  1  min=0.666666666667 ~ 2/3  bound=0.5000  r/N=0.3333
+  N=3 r=1 n=3: dim K_n=  1  min=0.750000000000 ~ 3/4  bound=0.5000  r/N=0.3333
+  N=3 r=1 n=4: dim K_n=  1  min=0.714285714286 ~ 5/7  bound=0.5000  r/N=0.3333
+  N=3 r=1 n=5: dim K_n=  1  min=0.727272727273 ~ 8/11  bound=0.5000  r/N=0.3333
+  N=5 r=2 n=2: dim K_n=  4  min=0.600000000000 ~ 3/5  bound=0.5000  r/N=0.4000
+  N=5 r=2 n=3: dim K_n=  8  min=0.625000000000 ~ 5/8  bound=0.5000  r/N=0.4000
+  N=5 r=2 n=4: dim K_n= 16  min=0.608695652174 ~ 14/23  bound=0.5000  r/N=0.4000
+  N=4 r=2 n=2: dim K_n=  4  min=0.500000000000 ~ 1/2  bound=0.3333  r/N=0.5000
+  N=4 r=2 n=3: dim K_n=  8  min=0.533333333333 ~ 8/15  bound=0.3333  r/N=0.5000
+  N=4 r=2 n=4: dim K_n= 16  min=0.500000000000 ~ 1/2  bound=0.3333  r/N=0.5000
+  N=4 r=2 n=5: dim K_n= 32  min=0.502392344498 ~ 105/209  bound=0.3333  r/N=0.5000
+  N=3 r=2 n=2: dim K_n=  4  min=0.333333333333 ~ 1/3  bound=0.0000  r/N=0.6667
+  N=3 r=2 n=3: dim K_n=  8  min=0.375000000000 ~ 3/8  bound=0.0000  r/N=0.6667
+  N=3 r=2 n=4: dim K_n= 16  min=0.285714285714 ~ 2/7  bound=0.0000  r/N=0.6667
+  N=3 r=2 n=5: dim K_n= 32  min=0.290909090909 ~ 16/55  bound=0.0000  r/N=0.6667
+N=4, r=2: p_2(e_11+e_22) = [ 0.5  0.5 -0.5 -0.5]  normalized D_xi = [0.25 0.25 0.25 0.25]

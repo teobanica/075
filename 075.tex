@@ -1,0 +1,1443 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[pdfusetitle,colorlinks=true,linkcolor=black,citecolor=magenta,urlcolor=black]{hyperref}
+\urlstyle{same}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{introthm}{Theorem}
+\renewcommand{\theintrothm}{\Alph{introthm}}
+\setlength{\parskip}{1pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\setcounter{tocdepth}{1}
+\title{The inner faithfulness problem for quotient space models}
+\author{Banica, GPT and Claude}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study inner faithfulness for matrix models of quantum homogeneous spaces. With the action given, we prove that the absence of nontrivial fixed columns is equivalent to recovery of the invariant integral by Ces\`aro convolution. For a quotient $G/H$ we construct the least intermediate quotient carrying the model. The induced model can still fail to be inner faithful, even for a character of $C(S_N^+/S_{N-1}^+)$. For finite spaces we obtain a connectivity criterion in terms of orbitals. For the first $r<N$ columns of $O_N^+$ the test reduces to degrees $2$ and $4$, and we determine exactly when degree $2$ suffices, in terms of the divisors of $N$. We also treat affine relations, spheres and crossed products. When the acting group is allowed to vary, a least affine homogeneous image can fail to exist already for $4$ points in $S^3$.
+\end{abstract}
+\begingroup
+\color{magenta}\hypersetup{linkcolor=magenta}
+\setlength{\parskip}{0pt}\addtolength{\baselineskip}{1pt}
+\renewcommand{\addvspace}[1]{}
+\tableofcontents
+\endgroup
+
+\section*{Introduction}
+\phantomsection\addcontentsline{toc}{section}{Introduction}
+
+How much of a space can we see from one point? For the circle the answer depends on what we know about the circle. As a compact space it has a one-point subspace through any chosen point $z$. As a compact subgroup of the unitary group $U_1$ it has a smallest closed subgroup containing $z$, and this subgroup is the whole circle as soon as $z$ has infinite order.
+
+There is a quantum version of this observation. Let $G\subset U_N^+$ be a compact matrix quantum group, with $U_N^+$ being the free unitary group from \cite{wangfree}, and with fundamental representation $u$. Given a matrix model $\pi$ of the full algebra $C^u(G)$, we can form the Hopf image of $\pi$ as in \cite{hopf}. When $\pi$ is inner faithful, the matrices $\pi(u_{ij})$ determine $G$ inside $U_N^+$. We can also recover Haar integration by averaging convolution powers, as in \cite{bfs} and the generalization by Wang \cite{swang}.
+
+What happens when we pass from $G$ to a space on which $G$ acts? Keep just one column of $u$. In the orthogonal case its entries $x_i=u_{i1}$ satisfy $\sum_i x_i^2=1$. Given their images $X_i=\pi(x_i)$, how are we to multiply 2 copies of the column? Most of the matrix is missing.
+
+For instance, on the ordinary sphere a point specifies the first column of an orthogonal matrix. We can complete it to a matrix in many ways. Choosing the other columns uniformly gives a multiplication of probability measures on the sphere. Already this procedure uses the rotations of the sphere in an essential way.
+
+There are 2 questions here. If we know the action, can we recover integration on $X$ from a small model? If all we know are the matrices $X_i$, can we recover the space on which we wish to integrate? Accordingly, there are 2 candidate notions of inner faithfulness for the models of a quantum homogeneous space. In the relative one the action is part of the data, and in the intrinsic one we look for a least homogeneous image of the model. The first question leads to a test on irreducible representations. The second requires us to say which images of the model are allowed.
+
+Throughout, all compact quantum groups are of Kac type. We work with a homogeneous quotient space $G\to X$ of a compact matrix quantum group, coming from an invariant subalgebra $\mathcal B\subset Pol(G)$, with base point and integral given by the counit $\varepsilon$ and the Haar state $h$, and with $B=C(X)$ the closure of $\mathcal B$ in $C^u(G)$. Each irreducible representation $u^\alpha$ of $G$ has a column space $K_\alpha$, consisting of the vectors $\xi$ for which the entries of $u^\alpha\xi$ belong to $\mathcal B$. Using a conditional expectation onto $B$ we can define a convolution of states on $B$, which in the classical case inserts a Haar element of the stabilizer between 2 representatives.
+
+\begin{introthm}
+For a model $\pi:B\to M_K(C(T))$ of a homogeneous quotient space as above, the following conditions are equivalent, and when they hold we call the model inner faithful relative to the given action.
+\begin{enumerate}
+\item There is no invariant subalgebra $\mathbb C 1\neq\mathcal C\subset\mathcal B$ on which $\pi$ agrees with the counit.
+\item There is no nonzero $\xi\in K_\alpha$, with $u^\alpha$ nontrivial and irreducible, such that $\pi(u^\alpha\xi)=\xi\otimes1$.
+\item For any faithful state $\tau$ on the image, the Ces\`aro averages of the convolution powers of $\tau\pi$ converge to the integral.
+\end{enumerate}
+\end{introthm}
+
+For $B=C^u(G)$ we recover ordinary inner faithfulness. For a quotient $G/H$ we can also ask for the smallest intermediate quotient $L/H$ containing the model. In the classical case, if $Y$ is the support of the model, we simply take the closed subgroup generated by the $g$ with $gH\in Y$. In the quantum case the 2 tests can give different answers.
+
+\begin{introthm}
+For every model of $C(G/H)$ there is a least closed quantum subgroup $H\subset L\subset G$ such that the model factors through $C(L/H)$. Relative inner faithfulness implies $L=G$. The converse holds classically, but fails already for a character of $C(S_N^+/S_{N-1}^+)$ at each $N\ge4$.
+\end{introthm}
+
+Thus even after passing to the least intermediate quotient we can miss the integral. The distinction comes from the invariant subalgebras in Theorem A. Those of the form $C(G/L)$ detect factorization through $L/H$, but there can be others. For instance the free real sphere is an invariant subalgebra of $C(O_N^+/O_{N-1}^+)$, for any $N\ge2$, which is not of this form.
+
+For affine homogeneous spaces we can work directly with the coordinates. Take $G\subset U_N^+$ and $p=|I|^{-1/2}\sum_{i\in I}e_i$ with $I\ne\emptyset$. The orbit $X_{G,I}$ has coordinates $x_i=(up)_i$. For a finite set $D$ of colored words, let $z_D$ be the vector formed by the monomials in the coordinates of type $k\in D$, and $U_D$, $p_D$ the corresponding direct sums of tensor powers of $u$ and $p$. For $T\in End(U_D)$ the relation $Tz_D=Tp_D$ holds at the base point.
+
+\begin{introthm}
+For $X_{G,I}$ the minimal and maximal realizations coincide in the full $C^*$-norm. A model is relatively inner faithful precisely when each relation $Tz_D=Tp_D$ with $T\in End(U_D)$ which holds for the model holds on the whole space.
+\end{introthm}
+
+The relations of this type with $T$ the projection onto the fixed vectors define the maximal realization of $X_{G,I}$ from \cite{book}, and hold on every affine homogeneous space. Thus a model is inner faithful when it satisfies no affine relations beyond those of the space. The simplest examples come from the transitive quantum permutation groups $G\subset S_N^+$ \cite{wang}, whose first column gives a homogeneous quotient space consisting of $N$ points. A model is then a partition of unity, and the answer involves the orbitals of $G$, in the sense of Lupini, Man\v{c}inska and Roberson \cite{lmr}.
+
+\begin{introthm}
+Let $G\subset S_N^+$ be transitive, acting on $X=\{1,\ldots,N\}$ with base point $1$, and consider a model of $C(X)$ given by a partition of unity $P_1,\ldots,P_N$. This model is inner faithful precisely when the graph on $X$ having an edge between $i$ and $l$ whenever $u_{ik}u_{l1}\neq0$ for some $k$ with $P_k\neq0$ is connected.
+\end{introthm}
+
+In particular a point $k$ is inner faithful precisely when the orbital graph of $(k,1)$ is connected. All the points $k\neq1$ are inner faithful precisely when the only invariant partitions of $X$ are the trivial ones, which is a quantum analogue of Higman's criterion for primitivity \cite{higman}. The stabilizer of a point can nevertheless fail to be maximal.
+
+Consider next a rectangular matrix consisting of the first $r$ columns of $O_N^+$. By degree $n$ we mean the test of Theorem A for the irreducible representation first occurring in $u^{\otimes n}$. The following result gives a finite test, whose sharp bound depends on the arithmetic of $N$.
+
+\begin{introthm}
+Let $1\le r<N$, and let $d$ be the largest proper divisor of $N$. For models of the free Stiefel manifold formed by the first $r$ columns of $O_N^+$, degrees $2$ and $4$ suffice to test relative inner faithfulness. Degree $2$ alone suffices for all models if and only if $r<N-d$.
+\end{introthm}
+
+For even $N$ the cutoff is $N/2$. For prime $N$ it is $N-1$. With $J:\mathbb C^r\to\mathbb C^N$ the standard inclusion and $X$ the matrix of the model, the degree $2$ test simply reads
+\[
+ X(A\otimes1)X^*=JAJ^*\otimes1\ \Longrightarrow\ A=0
+ \qquad(A\in M_r(\mathbb C)).
+\]
+For a single column one can compare the $3$ real spheres. A point on the ordinary sphere determines a character on each of them, but matrix models need not come from points.
+
+\begin{introthm}
+Let $N\ge3$. A model of the classical, half-liberated or free real sphere with its respective orthogonal action is relatively inner faithful precisely when $X_1^2\ne1$, where $X_1$ is the image of the first coordinate. In particular the inner faithful points are exactly the $y\ne\pm e_1$.
+\end{introthm}
+
+The integrals on these spheres are different. The information missing from the point is supplied by the convolution. On the free sphere the zonal coefficients are orthogonal polynomials $P_n(x_1)$, and their moments under the $s$-th convolution power are $\tau(P_n(X_1))^s$. At $N=2$ the free circle has a different test, namely $X_1^3\ne X_1$.
+
+For the intrinsic notion one might try to replace the smallest quantum subgroup by the smallest affine homogeneous subspace through which the model factors. There is a difficulty with this proposal which is already visible in classical geometry.
+
+\begin{introthm}
+There exists a diagonal model of $C(S^3)$ of size $4$ which factors through $2$ pointed affine homogeneous subspaces of $S^3$, with no affine homogeneous subspace of their intersection through which it factors. This holds even when quantum group actions are allowed.
+\end{introthm}
+
+We also examine the suggestion in \cite{book} of collecting all the affine relations of the space into a tensor category. Closure under composition alone forces the space to be a point. Projections onto spaces of relations give a way of recovering the affine symmetries when the relations of the space are known.
+
+A positive example for the intrinsic notion is provided by the crossed products, where we keep track of the coefficient algebra and of the group of implementing unitaries, which we call the marking. A model $(\rho,V)$ of a full crossed product $B\rtimes\Gamma$ has a least image among the marked crossed products, namely $\rho(B)\rtimes V(\Gamma)$, and a faithful trace on the model image yields the corresponding regular trace by tensor powers and Ces\`aro averaging. This works even when the integrated representation misses an entire summand. For the half-liberated and cyclic spheres, products of the coordinates recover a space of lines or of pure tensors. How can we recognize the missing unit vectors from the matrices? In Section 12 we give a general construction using words of degree $1$ in a discrete group. We recover a space with torus fibers and determine exactly when the fibers can be dispensed with.
+
+The paper is organized as follows. Sections 1-3 develop the relative theory. Sections 4-6 deal with intermediate quotients, finite spaces and the obstruction to a least affine image. Section 7 treats marked crossed products. Sections 8 and 9 give the tests for frames and spheres. In Section 10 we return to affine relations, and in Sections 11 and 12 we reconstruct graded images and the spaces on which their coefficients live.
+
+\section{Matrix models and Hopf images}
+
+An ordinary point of an algebraic manifold is obtained by solving its equations with numbers. We can also solve them with matrices. For instance, for the free complex sphere $S^{N-1}_{\mathbb C,+}$ the equations at size $K$ are
+\[
+ \sum_i X_iX_i^*=\sum_iX_i^*X_i=1_K.
+\]
+We can impose further polynomial relations in the coordinates and their adjoints. As in \cite{models}, we use the universal unital $C^*$-algebra of these relations when speaking of an algebraic submanifold of the free sphere.
+
+\begin{defn}
+A matrix model for a compact quantum space $X$ is a unital $*$-homomorphism
+\[
+ \pi:C(X)\to M_K(C(T)),
+\]
+where $T$ is a compact space. We call $\pi(x_i)$ the coordinate matrices of the model when coordinates $x_i$ have been specified.
+\end{defn}
+
+By taking all solutions at once we obtain the following construction of \cite{models}. The superscript refers to matrix size.
+
+\begin{prop}
+At each size $K$ for which a model exists there is a universal model. Its image is isomorphic to $C(X^{(K)})$, where
+\[
+ C(X^{(K)})=C(X)\Big/\bigcap_{\rho:C(X)\to M_K(\mathbb C)}\ker\rho .
+\]
+If $X$ has a classical point, then $X^{(1)}=X_{class}$ and $X^{(K)}\subset X^{(K+1)}$ for every $K$.
+\end{prop}
+\begin{proof}
+Take for $T$ the space of all representations $\rho:C(X)\to M_K(\mathbb C)$, with the pointwise norm topology. The unital $*$-homomorphism identities cut out a closed subset of the product of the compact matrix balls of radii $\|a\|$, indexed by $a\in C(X)$. Thus $T$ is compact, and simultaneous evaluation gives the model. Any other model gives a continuous map from its parameter space to $T$. At size one we obtain the characters. Taking the direct sum with a fixed character proves the inclusion.
+\end{proof}
+
+This construction measures what can be detected by representations of a given size. For a quantum group one can ask a different question about a single representation. We use the full function algebra $C^u(G)$ of a compact matrix quantum group in the sense of Woronowicz \cite{wor}, and all our compact quantum groups are of Kac type, meaning that the square of the antipode is the identity. We denote its polynomial algebra by $Pol(G)$, its Haar state by $h$, and its counit by $\varepsilon$.
+
+\begin{defn}
+The Hopf image of $\pi:C^u(G)\to D$ is the smallest compact quantum subgroup $H\subset G$ through which $\pi$ factors. The model is inner faithful when $H=G$.
+\end{defn}
+
+At the polynomial level we divide out the largest Hopf $*$-ideal contained in the kernel, see \cite{hopf}, and see Andruskiewitsch \cite{andrus} and Natale \cite{natale} for Hopf algebra methods. There is a concrete reason why we can start with the matrices alone. For $G\subset U_N^+$ the matrix $U=(\pi(u_{ij}))$ and its entrywise adjoint are unitary. They define a model of $U_N^+$ before $G$ is specified.
+
+\begin{prop}
+For a word $w$ in the $2$ colors $1,*$, the fixed vectors of the corresponding tensor power of the fundamental representation of the Hopf image are precisely the solutions of
+\[
+ U^{\otimes w}\xi=\xi\otimes1
+\]
+in $(\mathbb C^N)^{\otimes |w|}$. Here products of matrix entries are taken in $D$, in the order of the word.
+\end{prop}
+\begin{proof}
+One implication follows by applying the model. Conversely the relations saying that a given vector is fixed define a closed quantum subgroup. Indeed, the vector $c=u^{\otimes w}\xi-\xi\otimes1$ satisfies
+\[
+ \Delta(c_i)=\sum_j(u^{\otimes w})_{ij}\otimes c_j+c_i\otimes1,
+\]
+so the ideal generated by the entries of $c$ and their adjoints is a Hopf $*$-ideal, the stability under the antipode coming from the unitarity of $u^{\otimes w}$. If $U$ satisfies them the Hopf image is contained in this subgroup. The fixed spaces determine the group by Frobenius duality and Woronowicz's reconstruction theorem \cite{tannaka}.
+\end{proof}
+
+For $G=\widehat\Gamma$ we have $C^u(G)=C^*(\Gamma)$ and inner faithfulness means injectivity on $\Gamma$. For a classical compact group the Hopf image is the closed subgroup generated by the support of the representation. Neither assertion requires injectivity on the full $C^*$-algebra.
+
+\section{The homogeneous quotient spaces}
+
+The partial isometries of rank $L$ from $\mathbb R^N$ to $\mathbb R^M$ form a good family of examples. Let $J_L$ be the rectangular matrix with ones at the first $L$ diagonal positions and zeros elsewhere. We have
+\[
+ O_{MN}^L=\{aJ_Lb^t\mid a\in O_M,\ b\in O_N\}.
+\]
+The 2 changes of basis on the first $L$ coordinates must agree in the stabilizer. Thus this space is the quotient of $O_M\times O_N$ by the copy of $O_L\times O_{M-L}\times O_{N-L}$ with $O_L$ embedded diagonally. On the function algebra side the formula becomes
+\[
+ x_{ij}=\sum_{s=1}^L a_{is}\otimes b_{js}.
+\]
+We can keep this formula with free orthogonal matrices, or use $b_{js}^*$ in the unitary case. These are orbit algebras of the type occurring for the manifolds $G_{MN}^L$ in \cite{book}.
+
+We use columns, with the group acting on the left. For an ordinary quotient we write $G/H=\{gH\}$. In the quantum case it is important to distinguish a subalgebra generated by columns from the whole fixed algebra of a stabilizer \cite{rows}.
+
+\begin{defn}
+Let $G$ be a compact matrix quantum group. A homogeneous quotient space $G\to X$ is given by a unital $*$-subalgebra $\mathcal B=Pol(X)$ of $Pol(G)$ which is invariant, in the sense that
+\[
+ \Delta(\mathcal B)\subset Pol(G)\otimes\mathcal B.
+\]
+We write $B=C(X)$ for its closure in $C^u(G)$. The base point and the integral are the restrictions of $\varepsilon$ and $h$.
+\end{defn}
+
+The tensor product in this formula is algebraic. On $C^*$-algebras we use spatial tensor products. Given an irreducible unitary representation $u^\alpha$ on $H_\alpha$, consider the column space
+\[
+ K_\alpha=\{\xi\in H_\alpha\mid (u^\alpha\xi)_i\in\mathcal B\ \hbox{for all }i\},
+ \qquad P_\alpha=Proj_{K_\alpha}.
+\]
+The invariance condition and the formula $\Delta(u^\alpha_{ij})=\sum_ku^\alpha_{ik}\otimes u^\alpha_{kj}$ imply that $\mathcal B$ is the span of these columns. Indeed, slicing the first leg by the matrix coefficient functionals isolates the individual columns of each summand.
+
+For positivity of the expectation see Chirvasitu \cite{chir}, and for the relation with idempotent states see Franz and Skalski \cite{fs} and Kasprzak and Khosravi \cite{kk}. We give a direct argument which also treats the norm of an arbitrary model. For L\'evy processes and invariant Markov semigroups see Cipriani, Franz and Kula \cite{cfk} and Das, Franz and Wang \cite{dfw}.
+
+\begin{prop}\label{expect}
+There is a Haar preserving conditional expectation $E:C^u(G)\to B$ satisfying
+\[
+ E(u^\alpha)=u^\alpha P_\alpha,\qquad
+ \Delta E=(id\otimes E)\Delta .
+\]
+Every $*$-representation of $\mathcal B$ by bounded operators extends to $B$.
+\end{prop}
+\begin{proof}
+Start with the orthogonal projection in Haar $L^2$. By Schur orthogonality in the tracial case it has the stated formula on polynomials, which gives the second identity. It agrees there with the trace preserving expectation onto the von Neumann algebra generated by $\mathcal B$, since the polynomials of $\mathcal B$ are dense in its $L^2$-space. In particular it is a bimodule map. Write $\omega=\varepsilon E$ on polynomials. We have $E=(id\otimes\omega)\Delta$ there.
+
+Here is a way of checking positivity before choosing a completion of $\mathcal B$. For any finite dimensional unitary representation $v$ form the matrices
+\[
+ C_{ij,kl}=E(v_{ij}^*v_{kl}),\qquad
+ A_{aj,bl}=\omega(v_{aj}^*v_{bl}).
+\]
+The first is positive in the reduced algebra. By the formula for $E$ we have
+\[
+ C=(\bar v\otimes1)(A\otimes1)(\bar v\otimes1)^*,
+\]
+where $\bar v$ acts on the first index and $A$ is numerical. Since $\bar v$ is unitary, $A$ is positive. Take a real polynomial $p$ which coincides with the square root on the spectrum of $A$. Since $\bar v$ is unitary over $Pol(G)$, we have $C^k=(\bar v\otimes1)(A^k\otimes1)(\bar v\otimes1)^*$ for every $k$. Thus $p(C)$ is a self-adjoint matrix over $\mathcal B$, and $C=p(C)^*p(C)$ over $\mathcal B$ itself.
+
+Every finite list of polynomials consists of linear combinations of entries of a common direct sum $v$. Thus $[E(a_i^*a_j)]$ is positive in every representation of $\mathcal B$. If $\varphi$ is a vector state of such a representation, $\varphi E$ is positive on $Pol(G)$ and extends to $C^u(G)$. Indeed in its GNS construction the entries of any unitary representation act by contractions. Applying this to $b^*b$ for $b\in\mathcal B$ gives the asserted norm bound for the representation. Finally, writing $E(a^*a)=\sum_kb_k^*b_k$ with $b_k\in\mathcal B$, we have $\omega(a^*a)=\sum_k|\varepsilon(b_k)|^2\geq0$. Thus $\omega$ extends to a state of $C^u(G)$, and $E=(id\otimes\omega)\Delta$ extends to a unital completely positive map onto $B$, which is idempotent and has the bimodule property by continuity.
+\end{proof}
+
+This leaves an algebraic question. Given a presentation of a homogeneous space, is the orbit map injective on its polynomials? Proposition~\ref{expect} takes care of the norm once this is known.
+
+These are the homogeneous quotient spaces from \cite{book}, written there with rows instead of columns. Among them we have the quotient spaces $G/H$, discussed in Section 4. For a group dual $G=\widehat\Gamma$ they are the quotients $\widehat\Gamma\to\widehat\Lambda$, with $\Lambda\subset\Gamma$ a subgroup and $Pol(\widehat\Lambda)=\mathbb C[\Lambda]$, and those of the form $G/H$ correspond to the normal subgroups \cite{book}. More general extended homogeneous spaces are considered in \cite{book}, given by an ergodic action on a quantum space $X$ and an equivariant morphism $\alpha:C(X)\to C(G)$, whose injectivity is not assumed. The image of $Pol(X)$ is then an invariant subalgebra of $Pol(G)$, as above.
+
+Quotient spaces of compact quantum groups go back to Podle\'s \cite{podles}, and the ergodic actions of compact quantum groups were studied by Boca \cite{boca}, Tomatsu \cite{tomatsu}, Pinzari and Roberts \cite{pr}, and De Commer and Yamashita \cite{dy}. For induction and imprimitivity in the locally compact setting see Vaes \cite{vaes}. Many of the spaces below also carry actions of quantum isometry groups, see Goswami \cite{goswami}, Bhowmick and Goswami \cite{bg}, and \cite{gbh}.
+
+A class of examples of particular interest is provided by the affine homogeneous spaces from \cite{book}. Let $\emptyset\ne I\subset\{1,\ldots,N\}$ and put $p=|I|^{-1/2}\sum_{j\in I}e_j$. For $G\subset U_N^+$ the orbit coordinates are
+\[
+ x_i=(up)_i=\frac1{\sqrt{|I|}}\sum_{j\in I}u_{ij}.
+\]
+The corresponding algebra is the minimal realization $X_{G,I}^{min}$ of $X_{G,I}$ in the terminology of \cite{book}. More generally one asks for a morphism to $C^u(G)$ with these values, and an action $\Phi(x_i)=\sum_j u_{ij}\otimes x_j$ which is ergodic, meaning that averaging gives scalars. This formulation allows a distinction between the equations of the manifold and the kernel of the orbit map. Any such space lies between $X_{G,I}^{min}$ and a maximal realization $X_{G,I}^{max}$, defined by relations coming from the fixed vectors of the tensor powers of $u$ \cite{book}, which we discuss in Section 10. The next observation will allow us to compare these realizations before taking the GNS quotient.
+
+\begin{prop}\label{orbitfull}
+Let $\Phi:A\to C^u(G)\otimes A$ be an ergodic action, with polynomial algebra $\mathcal A$ dense in $A$, and let $p:A\to\mathbb C$ be a character. The orbit map
+\[
+ \alpha=(id\otimes p)\Phi:A\to C^u(G)
+\]
+is an isomorphism onto the closure of its polynomial image.
+\end{prop}
+\begin{proof}
+Suppose $\alpha(a)=0$ for $a\in\mathcal A$. By ergodicity $(h\otimes id)\Phi(a^*a)$ is scalar. Its value at $p$ is zero. Write $\Phi(a)=\sum_i v_i\otimes a_i$ with the $v_i\in Pol(G)$ linearly independent. Then
+\[
+ \sum_{ij} h(v_i^*v_j)a_i^*a_j=0.
+\]
+The Gram matrix is strictly positive by faithfulness on polynomials, so every $a_i$ vanishes. Applying the counit gives $a=0$. The inverse on $\alpha(\mathcal A)$ is now a $*$-representation into $A$. By equivariance $\alpha(\mathcal A)$ is invariant, so Proposition~\ref{expect} extends this inverse to the closure. The maps are inverse by density.
+\end{proof}
+
+The use of the full group algebra matters here. For instance, for a nonamenable discrete group the map from its full to its reduced group algebra is injective on polynomials but has a nonzero kernel.
+
+\section{Convolution and inner faithfulness}
+
+The comultiplication maps $\mathcal B$ into $Pol(G)\otimes\mathcal B$. We can bring the first leg back into $B$ by using the expectation. For the classical quotient $G/H$ this amounts to inserting an independent Haar element of $H$ between 2 representatives.
+
+\begin{defn}
+For a homogeneous quotient space $G\to X$ as above put
+\[
+ \Delta_X=(E\otimes id)\Delta|_B,\qquad
+ \mu*\nu=(\mu\otimes\nu)\Delta_X .
+\]
+We call a model $\pi:B\to D$ relatively inner faithful if the only unital $*$-subalgebra $\mathcal C\subset\mathcal B$ satisfying $\Delta(\mathcal C)\subset Pol(G)\otimes\mathcal C$ and $\pi(c)=\varepsilon(c)1$ for every $c\in\mathcal C$ is $\mathbb C 1$.
+\end{defn}
+
+The word relatively refers to the given realization inside $G$. Below, inner faithfulness for a homogeneous quotient space always has this meaning unless a different class of quotients is specified. In particular the subalgebras in this definition are required to be stable under the original action. If $v^\alpha=u^\alpha P_\alpha$, we have
+\[
+ \Delta_X(v^\alpha_{ij})=\sum_k v^\alpha_{ik}\otimes v^\alpha_{kj}.
+\]
+Thus $\Delta_X$ is coassociative, unital and completely positive. It need not preserve products. The counit is a right identity for convolution, and need not be a left identity. Since $\Delta E=(id\otimes E)\Delta$, we have $(\mu*\nu)E=\mu E*\nu E$, the convolution on the right being that of $C^u(G)$. Thus the convolution on $X$ is that of $G$, transported by the lift $\mu\to\mu E$, and we use the same symbol. In the classical case the formula is
+\[
+ \Delta_X f(gH,kH)=\int_H f(ghkH)\,dh.
+\]
+In particular, replacing $g$ or $k$ by another representative has no effect on the result.
+
+Let $\tau$ be a faithful state on $\pi(B)$ and put $\varphi=\tau\pi$. Such a state exists since $C^u(G)$ is separable, hence so are $B$ and $\pi(B)$. For a matrix model over a compact metrizable parameter space we can take the normalized matrix trace integrated against a probability measure of full support. Define $\pi_1=\pi$ and $\pi_{m+1}=(\pi_m\otimes\pi)\Delta_X$. These maps take values in $\pi(B)^{\otimes m}$ at step $m$.
+
+\begin{thm}\label{integral}
+For a model of a homogeneous quotient space the following conditions are equivalent.
+\begin{enumerate}
+\item The model is relatively inner faithful.
+\item For every nontrivial irreducible $u^\alpha$ the only $\xi\in K_\alpha$ with $\pi(u^\alpha\xi)=\xi\otimes1$ is zero.
+\item The states $m^{-1}\sum_{s=1}^m\varphi^{*s}$ converge $*$-weakly to $h|_B$.
+\item For every nonzero $b\in\mathcal B$ there exists $s\ge1$ with $\pi_s(b^*b)\ne0$.
+\end{enumerate}
+In particular the convergence does not depend on the choice of faithful state on the image.
+\end{thm}
+\begin{proof}
+A column as in (2) with $\xi\ne0$ generates a nonscalar invariant subalgebra on which $\pi$ agrees with the counit. Conversely any such subalgebra contains a nonzero column of a nontrivial irreducible, by the column decomposition. This proves the equivalence of (1) and (2).
+
+Fix $\alpha$, omit the superscript and put $M=(id\otimes\varphi)(v)$. Since $v^*v=P$, the matrix $M$ is a contraction and $M=MP$. Hence $M\xi=\xi$ implies $P\xi=\xi$. For $\xi\in K_\alpha$ put $c_i=(u\xi)_i-\xi_i1$. We have
+\[
+ \sum_i\varphi(c_i^*c_i)=2\|\xi\|^2-2Re\langle M\xi,\xi\rangle .
+\]
+Faithfulness on the image shows that the fixed vectors of $M$ are exactly the vectors in (2), allowing also the trivial representation. By the formula for $\Delta_X$, the matrix of the $s$-th power on $v$ is $M^s$. The Ces\`aro averages converge to the orthogonal projection onto the fixed space. Haar integration vanishes on the nontrivial irreducibles and is one on the trivial coefficient. Density and the norm bound for states now give the equivalence with (3).
+
+Since $h$ is faithful on polynomials and $\varphi^{*s}=\tau^{\otimes s}\pi_s$, condition (3) implies (4). If (2) fails, the same column is fixed by all the $\pi_s$, by the matrix formula for $\Delta_X$. Expand $\sum_i c_i^*c_i$ before applying $\pi_s$. The quadratic sum for $u\xi$ is the scalar $\|\xi\|^2$, so the image of the sum is zero for every $s$. Positivity gives $\pi_s(c_i^*c_i)=0$ for each $i$. Some $c_i$ is nonzero, proving the converse.
+\end{proof}
+
+For $B=C^u(G)$ this is precisely ordinary inner faithfulness. Indeed the fixed vectors give invariant columns of the Hopf image, and a proper subgroup has a nonconstant invariant column. To see the latter assertion, equality of all the fixed spaces would give equality of all intertwiner spaces by decomposing tensor products and using duality.
+
+There is a useful interpretation of the proof even if the test fails. The lift $\psi=\varphi E$ satisfies
+\[
+ \psi^{*s}=\varphi^{*s} E,
+\]
+by the multiplicativity of the lift noted after the definition of $\Delta_X$. Its Ces\`aro limit $\kappa$ is idempotent. The range of $(id\otimes\kappa)\Delta$ on polynomials is precisely the largest invariant subalgebra on which the model agrees with $\varepsilon$. Indeed its columns are the fixed columns just computed, and these span that algebra, since the algebra they generate is itself invariant and trivial under the model.
+
+We can also say when the averaging is necessary. This is the specialization of McCarthy's ergodic theorem \cite{mcc} to the lift $\psi$. We give the short column argument. A group-like element is a unitary $g$ with $\Delta(g)=g\otimes g$.
+
+\begin{prop}\label{powers}
+For a relatively inner faithful model the powers $\varphi^{*s}$ converge to $h|_B$ if and only if no group-like $g\in\mathcal B$ other than $1$ has scalar image.
+\end{prop}
+\begin{proof}
+For such a $g$ with $\pi(g)=\lambda1$ the powers take the values $\lambda^s$, with $|\lambda|=1$, whereas $h(g)=0$. Conversely suppose $M\xi=\lambda\xi$ in a nontrivial irreducible as in Theorem~\ref{integral}, with $\|\xi\|=|\lambda|=1$. Then $P\xi=\xi$, and the same sum of squares with $\lambda\xi$ in place of $\xi$ gives
+\[
+ \pi(c_i)=\lambda\xi_i1,\qquad c_i=(u\xi)_i .
+\]
+The $c_i^*c_j$ generate an invariant subalgebra on which $\pi$ agrees with the counit. Hence $c_i^*c_j=\bar\xi_i\xi_j1$. For any $a\perp\xi$ we get $(a^*c)^*(a^*c)=0$. Independence of the column entries gives $a=0$. Thus the representation has dimension one, yielding the asserted group-like element. In its absence all nontrivial matrices $M$ have spectral radius less than one, and density gives convergence.
+\end{proof}
+
+For the $2$ basic families the fixed column criterion has a direct group theoretic meaning.
+
+\begin{prop}\label{classical}
+For a model of $C(G/H)$ with $G$ classical, let $Y$ be its support and $q:G\to G/H$ the quotient map. Relative inner faithfulness is equivalent to
+\[
+ \overline{\langle q^{-1}(Y)\rangle}=G .
+\]
+For $G=\widehat\Gamma$ and $X=\widehat\Lambda$ with $\Lambda\subset\Gamma$ a subgroup, it is equivalent to injectivity of $\pi$ on $\Lambda$.
+\end{prop}
+\begin{proof}
+In the first case $K_\alpha$ consists of the $H$-fixed vectors. The closed group in the formula contains $H$, since $Y$ is nonempty and the inverse image contains whole cosets. Its fixed vectors are exactly those surviving the test in Theorem~\ref{integral}. In the second case the irreducible columns are the group elements, and the test reads $\pi(g)\ne1$ for $g\in\Lambda-\{1\}$.
+\end{proof}
+
+There is an important distinction in condition (4). Linear separation of the polynomials by the maps $\pi_s$ would be much stronger. For example, on the ordinary sphere based at $e_1$ we have $\Delta_X x_i=x_i\otimes x_1$. Evaluation at $e_2$ kills $x_3$ at every step for $N\ge3$. Nevertheless the stabilizers of $e_1$ and $e_2$ together generate $O_N$, so the averages recover even the integral of $x_3^2$, which is $1/N$. Indeed the 2 stabilizers contain the coordinate plane rotations except possibly those in the $(1,2)$-plane, and these are obtained by conjugation. A reflection is also present.
+
+\section{Least intermediate quotient spaces}
+
+The most familiar homogeneous spaces are the quotient spaces. Given a closed quantum subgroup $H\subset G$, with restriction map $\rho:C^u(G)\to C^u(H)$, we set
+\[
+ C(G/H)=\left\{f\in C^u(G)\Big|(id\otimes\rho)\Delta f=f\otimes1\right\}.
+\]
+In the classical case these are the functions on $G$ which are invariant under right translations by $H$, that is, the functions on the space of cosets $gH$. The mirror convention, with $(\rho\otimes id)\Delta f=1\otimes f$, is used in \cite{book}. By coassociativity $G/H$ is a homogeneous quotient space, the polynomial part of $C(G/H)$ being dense by averaging over $H$, and its column spaces are the spaces of $H$-fixed vectors,
+\[
+ K_\alpha=\left\{\xi\in H_\alpha\Big|\rho(u^\alpha)\xi=\xi\otimes1\right\}.
+\]
+Indeed, we have $(id\otimes\rho)\Delta(u^\alpha\xi)_i=\sum_ku^\alpha_{ik}\otimes(\rho(u^\alpha)\xi)_k$, and the coefficients $u^\alpha_{ik}$ are linearly independent.
+
+Let $H\subset L\subset G$ and denote by $q_L$ the restriction to $L$. It maps $C(G/H)$ onto $C(L/H)$. Indeed, the expectation $E_H=(id\otimes h_H\rho)\Delta$ satisfies
+\[
+ q_LE_H=E_H^Lq_L,
+\]
+where $E_H^L$ is the corresponding average on $L$. We want to recognize the models which factor through this restriction. For this purpose we recall the compact case of the state criterion of Kasprzak and Khosravi \cite{kk}.
+
+\begin{lem}\label{support}
+A state $\psi$ on $C^u(G)$ factors through $C^u(L)$ if and only if it agrees with $\varepsilon$ on $C(G/L)$. In this case its GNS representation factors through $C^u(L)$ as well.
+\end{lem}
+\begin{proof}
+Restriction to $L$ sends $b\in C(G/L)$ to $\varepsilon(b)1$, giving necessity. Conversely take the GNS representation $\sigma$ with cyclic vector $\Omega$. For $c\in C(G/L)$ with $\varepsilon(c)=0$ and any finite dimensional unitary representation $v$ of $G$ put
+\[
+ d_i=\sum_j v_{ij}c^*c v_{ij}^*.
+\]
+We have $d_i\in C(G/L)$ by unitarity of $v|_L$, and $\varepsilon(d_i)=0$. Hence
+\[
+ \sum_j\|\sigma(c)\sigma(v_{ij}^*)\Omega\|^2=\psi(d_i)=0.
+\]
+The adjoint coefficients span $Pol(G)$, so $\sigma(c)=0$. In particular, if $\xi$ is fixed by $v|_L$, the entries of $v\xi-\xi\otimes1$ are killed by $\sigma$. Thus every $L$-fixed vector is fixed by the Hopf image of $\sigma$. By duality this image is contained in $L$, as required.
+\end{proof}
+
+We apply this to the state obtained by lifting the model to the group. For the Hopf image of a state via its GNS representation, and its distinction from the idempotent obtained by convolution, see McCarthy \cite{mcc}.
+
+\begin{thm}\label{least}
+Let $\pi$ be a model of $C(G/H)$ and $\tau$ a faithful state on its image. For $H\subset L\subset G$ the following are equivalent.
+\begin{enumerate}
+\item The model factors through $C(L/H)$.
+\item The model agrees with the counit on $C(G/L)$.
+\item The GNS representation of $\psi=\tau\pi E_H$ factors through $C^u(L)$.
+\end{enumerate}
+The Hopf image of this representation is the least such $L$, independently of $\tau$.
+\end{thm}
+\begin{proof}
+Restriction gives (1) $\Rightarrow$ (2), and Lemma~\ref{support} gives (2) $\Rightarrow$ (3). For (3) $\Rightarrow$ (1), if $b\in C(G/H)$ and $q_L(b)=0$, then
+\[
+ \tau(\pi(b)^*\pi(b))=\psi(b^*b)=0,
+\]
+so $\pi(b)=0$. We have already seen that the restriction is onto.
+
+It remains to show that the Hopf image $K$ in (3) contains $H$. For every unitary representation $v$ let $P_H$ be the projection onto its $H$-fixed vectors. The contraction $M=(id\otimes\psi)v$ satisfies $M=MP_H$. If $\xi$ is fixed by $K$, we have $M\xi=\xi$, whence $\|P_H\xi\|=\|\xi\|$ and $P_H\xi=\xi$. This gives $H\subset K$ by duality. Minimality now follows from (3).
+\end{proof}
+
+There is also a test for inner faithfulness on the least quotient $K/H$. Write $\psi=\psi_K q_K$. The state $\psi_K$ is the lift of the factored model by $E_H^K$, by compatibility of the expectations and surjectivity of $q_K$. Thus by Section 3 the model on $K/H$ is relatively inner faithful precisely when the Ces\`aro limit $\kappa$ of $\psi^{*s}$ equals $h_Kq_K$. This is equivalent to saying that the largest invariant polynomial subalgebra on which $\pi$ agrees with the counit is $Pol(G/K)$, by the description of the Fourier projections of $\kappa$.
+
+A proper closed quantum subgroup $L$ has a nonzero fixed vector in a nontrivial irreducible of $G$, as noted after Theorem~\ref{integral}. Thus $C(G/L)$ is a nonscalar invariant subalgebra whenever $L\ne G$.
+
+\begin{thm}\label{quotients}
+For a relatively inner faithful model of $C(G/H)$ the least intermediate quotient is $G/H$. The converse holds for classical groups, but fails already for the dual of the dihedral group of order $8$.
+\end{thm}
+\begin{proof}
+The first assertion follows from Theorem~\ref{least} and relative inner faithfulness. For $G$ classical with quotient map $q$, let $Y$ be the support of the model. The least $L$ is the closed subgroup generated by $q^{-1}(Y)$, since $Y\subset L/H$ means $q^{-1}(Y)\subset L$. Apply Proposition~\ref{classical}.
+
+For $G=\widehat\Gamma$ the quantum subgroups are the duals of the quotients $\Gamma\to\Gamma/\Theta$, with $\Theta$ normal, and $C(G/H)=C^*(\Theta)$, see \cite{book}. The intermediate quantum subgroups correspond to the normal subgroups $\Theta'\subset\Theta$ of $\Gamma$, with $C(G/L)=C^*(\Theta')$. A model is a unitary representation of $\Theta$, and by Proposition~\ref{classical} it is inner faithful precisely when its kernel $\{g\in\Theta\mid\pi(g)=1\}$ is trivial, while the weaker condition says that this kernel contains no nontrivial normal subgroup of $\Gamma$. For the dihedral group $\Gamma=\langle r,s\rangle$ of order $8$ take $\Theta=\{1,r^2,s,r^2s\}$, which is normal, and the character of $\Theta$ given by $s\to1$ and $r^2\to-1$. Its kernel $\{1,s\}$ is not normal in $\Gamma$, since $rsr^{-1}=r^2s$. It therefore contains no nontrivial normal subgroup of $\Gamma$. The least intermediate quotient is the whole space, although the model kills $s-1$.
+\end{proof}
+
+The $2$ conditions agree if all invariant polynomial subalgebras are of quotient type. For group duals this last property means that every subgroup of $\Theta$ is normal in $\Gamma$. For the comparison between the quotient spaces $G/H$ and the general homogeneous quotient spaces see Kasprzak and Khosravi \cite{kk}. The program \texttt{quotients.py} lists, for some small groups $\Gamma$ and normal subgroups $\Theta$ which are elementary abelian $2$-groups, the characters of $\Theta$ satisfying each of the 2 conditions. In all the examples there, the weaker condition holds for some characters, while inner faithfulness never holds, a character of $\Theta$ having a nontrivial kernel as soon as $|\Theta|>2$.
+
+Consider now $G=S_N^+$ with magic unitary $u$, and the stabilizer $H=S_{N-1}^+$ of $1$, defined by $u_{11}=1$. The first column spans a copy $C(X_N)$ of $\mathbb C^N$ inside $C(G/H)$. The strict inclusion below is known from \cite{rows}. We locate the first extra column, using the fusion rules from \cite{book}.
+
+\begin{prop}\label{snquot}
+For $N\ge4$ the inclusion $C(X_N)\subset C(S_N^+/S_{N-1}^+)$ is strict, with the first extra irreducible column in degree $3$. Moreover $C(X_N)$ is not of the form $C(S_N^+/L)$ for any closed quantum subgroup $L$.
+\end{prop}
+\begin{proof}
+Writing $u=u_0\oplus u_1$ with $u_0=1$, the fusion rule $u_1\otimes u_k=u_{k-1}\oplus u_k\oplus u_{k+1}$ for $k\ge1$ gives
+\[
+ u^{\otimes2}=2u_0\oplus3u_1\oplus u_2,\qquad
+ u^{\otimes3}=5u_0\oplus9u_1\oplus5u_2\oplus u_3 .
+\]
+On $H$ we have $u|_H=1\oplus u'$. The fixed dimensions of the powers of $u'$ through degree $3$, starting at degree $0$, are $1,1,2,5$. These are the Catalan numbers when $N-1\ge4$. For $N=4$ the same numbers count the orbits of $S_3$ on tuples through length $3$. The binomial formula gives fixed dimensions $2,5,15$ for the first $3$ powers of $u|_H$. Hence the multiplicities $f_k=\dim Fix(u_k|_H)$ satisfy
+\[
+ 1+f_1=2,\qquad 2+3f_1+f_2=5,\qquad 5+9f_1+5f_2+f_3=15.
+\]
+Thus $f_1=1$, $f_2=0$, $f_3=1$. The first column already supplies $u_0$ and one copy of $u_1$, proving the first assertion. If $C(X_N)=C(G/L)$, restriction of this column to $L$ gives $u_{i1}=\delta_{i1}$, so $L\subset H$. Then $C(G/H)\subset C(G/L)$, a contradiction.
+\end{proof}
+
+For a related distinction between states fixing a point and states supported on its stabilizer, see McCarthy \cite{mccold}. Here we need a character on the quotient itself. The following construction gives one and determines its least intermediate quotient.
+
+\begin{thm}\label{separation}
+For each $N\ge4$ there is a character of $C(S_N^+/S_{N-1}^+)$ agreeing with the counit on $C(X_N)$ whose least intermediate quotient is the whole space. In particular it is not relatively inner faithful.
+\end{thm}
+\begin{proof}
+Use the representation $\sigma:C^u(G)\to M_2(\mathbb C)$ given by
+\[
+ \sigma(u)=diag(F(a),F(b),1_{N-4}),\qquad
+ F(c)=\frac12\begin{pmatrix}1+c&1-c\\1-c&1+c\end{pmatrix},
+\]
+where the $2$ symmetries are
+\[
+ a=\begin{pmatrix}1&0\\0&-1\end{pmatrix},\qquad
+ b=\begin{pmatrix}0&1\\1&0\end{pmatrix}.
+\]
+Right translation by $(34)\in H$ interchanges columns $3$ and $4$. In this model it acts by conjugation by $a$, since $aba=-b$. Thus $\sigma(C(G/H))$ is diagonal. Its upper left entry $\pi$ is a character, with $\pi(u_{i1})=\delta_{i1}$. On the other hand
+\[
+ c=\sum_j u_{3j}u_{11}u_{3j}\in C(G/H),\qquad
+ \sigma(c)=\frac12 1_2,\qquad \varepsilon(c)=1 .
+\]
+Here invariance follows by the same calculation as in Lemma~\ref{support}, with $u_{11}$ in place of $c^*c$.
+
+Suppose $\pi$ factors through $C(L/H)$. The vector state of $\sigma$ at $e_1$ agrees with the counit on $C(G/L)$, by Theorem~\ref{least}. Since $e_1$ is cyclic, Lemma~\ref{support} shows that $\sigma$ itself factors through $L$. So does $(\sigma\otimes\sigma)\Delta$. In this last representation the symmetries of the $2$ blocks are $a\otimes a$ and $b\otimes b$. On the line spanned by $e_1\otimes e_2+e_2\otimes e_1$ they act by $-1$ and $1$. Thus $(12)\in L$.
+
+Together with $S_{N-1}\subset H$ this gives $S_N\subset L$. For $N\ge5$ the topological generation theorem of Brannan, Chirvasitu and Freslon \cite{bcf} gives $L=G$ from $S_N,H\subset L$. At $N=4$ the representation $\sigma$ has noncommutative image, so $S_4\subsetneq L$. The maximality of $S_4$ in $S_4^+$ from \cite{fourgroup} finishes the proof.
+\end{proof}
+
+The programs \texttt{stabilizer.py} and \texttt{separation.py} check the fixed dimensions and the matrix identities, respectively. The idempotent $\kappa$ of Section 3 for this character cannot be of Haar type. Indeed, if $\kappa=h_Lq_L$, the largest invariant algebra on which $\pi$ agrees with $\varepsilon$ would be $Pol(G/L)$. It contains the first column, forcing $L\subset H$, and it lies in $Pol(G/H)$. Thus $\pi$ would agree with $\varepsilon$ on all of $C(G/H)$, contrary to the value on $c$.
+
+We can also produce a sequence of invariant subalgebras between the first column and the full quotient. Write $\mathcal B_0=C(X_N)$ and let $\mathcal B_{n+1}$ be the unital $*$-algebra generated by $\mathcal B_n$ and the elements
+\[
+ D_{il}(b)=\sum_j u_{ij}b u_{lj},\qquad b\in\mathcal B_n.
+\]
+These stay in $Pol(G/H)$, by the calculation in Lemma~\ref{support}. They preserve the invariance condition, since for $\Delta b=\sum_a b'_a\otimes b''_a$ we have
+\[
+ \Delta D_{il}(b)=\sum_{a,k,m}u_{ik}b'_a u_{lm}\otimes D_{km}(b''_a).
+\]
+
+\begin{prop}
+For $N\ge6$ the sequence $(\mathcal B_n)$ is strictly increasing, with union $Pol(G/H)$. None of its terms is of quotient type.
+\end{prop}
+\begin{proof}
+Put $\mathcal A=\bigcup_n\mathcal B_n$ and let $E_{\mathcal A}$ be the expectation of Proposition~\ref{expect}. In the GNS representation $\sigma$ of $\varepsilon E_{\mathcal A}$, the argument of Lemma~\ref{support} gives $\sigma(c)=\varepsilon(c)1$ for every $c\in\mathcal A$. Indeed the sums used there for $v=u^{\otimes k}$ are iterates of the $D_{ii}$, and the adjoints of the coefficients of these tensor powers span $Pol(G)$. In particular $\sigma(u_{11})=1$, so $\sigma$ factors through $H$. Thus
+\[
+ E_{\mathcal A}=(id\otimes\varepsilon E_{\mathcal A})\Delta
+\]
+fixes $Pol(G/H)$, proving the union assertion.
+
+Now use $3$ magic blocks $F(s),F(t),F(v)$ and the identity elsewhere, with $s,t,v$ the canonical involutions of $\Gamma=\mathbb Z_2*\mathbb Z_2*\mathbb Z_2$. In this model the image of $\mathcal B_n$ is the group algebra of
+\[
+ \Theta_n=\langle wsw^{-1}\mid w\in\langle t,v\rangle,\ |w|\le n\rangle ,
+\]
+where $|w|$ is reduced length. Indeed the initial image is generated by $s$. Within a block $F(g)$ the new sums are $(b\pm gbg)/2$, and between distinct blocks they are zero. This proves the formula by induction. The conjugates indexed by distinct $w$ freely generate a free product of groups of order $2$, since between successive copies of $s$ in a reduced product we have nonidentity words $w_i^{-1}w_{i+1}$. This proves strictness. As in Proposition~\ref{snquot}, an algebra of quotient type containing the first column must contain $Pol(G/H)$.
+\end{proof}
+
+In contrast, for $N\ge4$ a commutative invariant $C^*$-subalgebra of $C(G/H)$ is either scalar or $C(X_N)$. Indeed, its action is ergodic, so by Freslon, Taipe and Wang \cite{ftw} the only nontrivial possibility is the standard action on $N$ points. The multiplicity $f_1=1$ above makes this copy unique.
+
+Let us go back to the comparison between invariant subalgebras and intermediate quotients. In the classical case, and for the group duals, the situation is as follows.
+
+\begin{prop}\label{quottype}
+Let $H\subset G$ be a closed quantum subgroup.
+\begin{enumerate}
+\item If $G$ is classical, every invariant polynomial subalgebra of $C(G/H)$ is of the form $Pol(G/L)$, with $H\subset L\subset G$.
+\item If $G=\widehat\Gamma$ and $C(G/H)=C^*(\Theta)$, the same holds precisely when every subgroup of $\Theta$ is normal in $\Gamma$.
+\end{enumerate}
+\end{prop}
+\begin{proof}
+(1) The closure of an invariant polynomial subalgebra $\mathcal C$ is a $G$-invariant subalgebra of $C(G/H)$, hence of the form $C(Y)$, with $G$ acting transitively on $Y$. If $L$ is the stabilizer of the image of the base point, then $H\subset L$ and $Y=G/L$, so the closure of $\mathcal C$ is $C(G/L)$. The projections onto the isotypic components are continuous and preserve $\mathcal C$, and their ranges are finite dimensional, so $\mathcal C=Pol(G/L)$.
+
+(2) The invariant subalgebras of $\mathbb C[\Theta]$ are the group algebras of the subgroups of $\Theta$, and those of the form $Pol(G/L)$ correspond to the subgroups which are normal in $\Gamma$, as in the proof of Theorem~\ref{quotients}.
+\end{proof}
+
+In the free case the answer is negative, as we already saw for $S_N^+$ with $N\ge4$. The same happens for the free orthogonal group, already in degree $3$, and at any $N\ge2$. We use the algebra $B_1$ generated by the first column, which is the free real sphere, as explained in Section 9.
+
+\begin{prop}\label{onquot}
+Let $N\ge2$, and consider the stabilizer $H=O_{N-1}^+$ of $e_1$ in $G=O_N^+$. The elements
+\[
+ y_{abc}=\sum_{i\ge2}u_{ai}u_{b1}u_{ci}
+\]
+belong to $C(G/H)$, but not all of them to $B_1$. Thus $B_1\subsetneq C(G/H)$, and $B_1$ is not of the form $C(G/L)$.
+\end{prop}
+\begin{proof}
+The vector $\zeta=\sum_{i\ge2}e_i\otimes e_1\otimes e_i$ is killed by the contractions on both pairs of adjacent legs, so it belongs to the space $H_3$ of the irreducible representation $u_3$, in the notation of Section 8. It is fixed by $H$, because $u|_H=1\oplus u'$ with $u'u'^t=1$, and the entries of $u_3\zeta$ are the elements $y_{abc}$. Thus these elements belong to $C(G/H)$. On the other hand, by Lemma~\ref{columns} the column space of $B_1$ in degree $3$ is spanned by the nonzero vector $p_3e_1^{\otimes3}$, and
+\[
+ \langle p_3e_1^{\otimes3},\zeta\rangle=\langle e_1^{\otimes3},\zeta\rangle=0.
+\]
+Thus some $y_{abc}$ is not in $B_1$, the polynomials in $B_1$ being those of $\mathcal B_1$, by Proposition~\ref{expect}. The last assertion follows as in Proposition~\ref{snquot}.
+\end{proof}
+
+These elements are the analogues of the element $c$ in the proof of Theorem~\ref{separation}. Classically we have $y_{abc}=(\delta_{ac}-u_{a1}u_{c1})u_{b1}$, which belongs to the sphere. The program \texttt{spherequotient.py} computes the multiplicities of the irreducible representations $u_k$ in $C(O_N^+/O_{N-1}^+)$ by linear algebra. For $N=3,4$ and $k=1,\ldots,5$ they are $1,1,2,4,8$, while the free sphere has multiplicity one in each degree, by Lemma~\ref{columns}. Compare also \cite{rows}. The classification of all the invariant subalgebras of $C(S_N^+/S_{N-1}^+)$ and $C(O_N^+/O_{N-1}^+)$ remains open, and the subalgebras $\mathcal B_n$ above suggest that there are many of them.
+
+\section{Finite spaces and orbital graphs}
+
+The simplest homogeneous spaces are the orbits of the quantum permutation groups. Let $G\subset S_N^+$ be a closed subgroup of the quantum permutation group from \cite{wang}, with magic unitary $u$, and assume that $G$ is transitive, in the sense that $u_{ij}\neq0$ for all $i,j$. The entries of the first column satisfy
+\[
+ u_{i1}u_{j1}=\delta_{ij}u_{i1},\qquad
+ \sum_iu_{i1}=1,\qquad
+ \Delta(u_{i1})=\sum_ku_{ik}\otimes u_{k1},
+\]
+so they span an invariant subalgebra $\mathcal B=C(X)$, with $X=\{1,\ldots,N\}$ and base point $1$. The fixed vectors of $u$ are constant, because $u\xi=\xi\otimes1$ gives $(\xi_k-\xi_i)u_{ik}=0$ after multiplication by $u_{ik}$. Since $(id\otimes h)u$ is the projection onto the fixed vectors, we obtain $h(u_{i1})=1/N$, and the integral is the uniform measure.
+
+A model of $C(X)$ is a partition of unity $P_1,\ldots,P_N$ into projections of $M_K(C(T))$, and its support is $S=\{k\mid P_k\neq0\}$. Following Lupini, Man\v{c}inska and Roberson \cite{lmr}, the orbital of a pair $(k,m)$ consists of the pairs $(i,l)$ with $u_{ik}u_{lm}\neq0$. We denote by $\Gamma_k$ the graph on $X$ having an edge between $i$ and $l$ when $(i,l)$ belongs to the orbital of $(k,1)$. We ignore orientation when taking connected components. For classical $G$ these are the usual orbital graphs.
+
+\begin{lem}\label{walk}
+For states $\mu,\nu$ on $C(X)$, viewed as probability vectors, we have $\mu*\nu=\sum_k\nu_kT_k\mu$, where $(T_k)_{il}=N\,h(u_{ik}u_{l1})$. The matrices $T_k$ are bistochastic, $T_1=1_N$, and $(T_k)_{il}>0$ precisely when $u_{ik}u_{l1}\neq0$.
+\end{lem}
+\begin{proof}
+The vectors $\sqrt N\,u_{l1}$ are orthonormal in $L^2(B)$, so $E(a)=N\sum_lh(u_{l1}a)u_{l1}$. Thus $\Delta_X(u_{i1})=\sum_{kl}N\,h(u_{l1}u_{ik})u_{l1}\otimes u_{k1}$, which gives the formula, by traciality. We have $h(u_{ik}u_{l1})=h(u_{l1}u_{ik}u_{l1})\ge0$, with equality only when $u_{ik}u_{l1}=0$, by faithfulness of $h$ on polynomials. The row and column sums are $N\,h(u_{ik})=1$ and $N\,h(u_{l1})=1$, and $T_1=1_N$ by orthogonality of the entries of the first column.
+\end{proof}
+
+Thus the convolution of states on a finite homogeneous space is a random walk, with transition matrices supported by the orbitals. This gives the following answer for the finite spaces.
+
+\begin{thm}\label{finite}
+The convolution powers of a state $\mu$ on $C(X)$ are $\mu^{*s}=T_\mu^{s-1}\mu$, where $T_\mu=\sum_k\mu_kT_k$. A model of $C(X)$ with support $S$ is inner faithful precisely when the union of the graphs $\Gamma_k$ with $k\in S$ is connected.
+\end{thm}
+\begin{proof}
+The formula for the powers follows from Lemma~\ref{walk} by induction, since $\mu^{*(s+1)}=\mu^{*s}*\mu$. A faithful state on the image of the model corresponds to a probability vector $\mu$ with support $S$, and $T_\mu$ is bistochastic, with underlying undirected graph the union of the $\Gamma_k$ with $k\in S$. For a bistochastic matrix $T$ and a vector $f$ we have
+\[
+ \sum_{il}T_{il}|f_i-f_l|^2=2\|f\|^2-2Re\langle Tf,f\rangle .
+\]
+Thus the fixed vectors of $T$ are the vectors which are constant on the connected components of its support. Also $T$ is a contraction, by the Cauchy-Schwarz inequality, so the Ces\`aro averages of $T^s$ converge to the orthogonal projection onto these vectors, which is the averaging over the components. Since $\varepsilon(u_{kk}u_{11})=1$ we have $(T_k)_{k1}>0$, so $S$ lies in the component $C$ of $1$. The Ces\`aro limit of $\mu^{*s}$ is therefore the uniform measure on $C$, and this is the integral precisely when $C=X$. Theorem~\ref{integral} gives the result.
+\end{proof}
+
+In particular a point $k\in X$ is inner faithful precisely when $\Gamma_k$ is connected. For classical $G$ this agrees with Proposition~\ref{classical}, the component of $1$ in $\Gamma_k$ being the orbit of $1$ under the subgroup generated by the stabilizer of $1$ and the elements sending $1$ to $k$. Recall that, according to Higman \cite{higman}, a transitive permutation group is primitive precisely when its orbital graphs $\Gamma_k$ with $k\neq1$ are all connected. Thus, classically, all the points $k\neq1$ are inner faithful precisely when $G$ is primitive.
+
+\begin{prop}\label{examples}
+For $S_N^+$ with $N\geq2$, every point $k\neq1$ is inner faithful. For the hyperoctahedral quantum group $H_N^+$ with $N\geq2$, acting on the $2N$ points $1,\ldots,N,1',\ldots,N'$, every point $k\neq1,1'$ is inner faithful, while $1'$ is not.
+\end{prop}
+\begin{proof}
+For $S_N^+$ and $k\neq1$ we have $u_{ik}u_{i1}=0$, while $u_{ik}u_{l1}\neq0$ for $i\neq l$, because the classical group $S_N$ contains a permutation sending $(k,1)$ to $(i,l)$. Thus $\Gamma_k$ is the complete graph. For $H_N^+$ the magic unitary has the form $\begin{pmatrix}a&b\\ b&a\end{pmatrix}$, so $u_{i1'}=u_{i'1}$, with the convention $i''=i$. Hence $u_{i1'}u_{l1}=\delta_{li'}u_{l1}$, and $\Gamma_{1'}$ is the perfect matching between the points $i$ and $i'$, which is not connected. For $k\neq1,1'$ the classical group $H_N$ sends $(k,1)$ to any pair $(i,l)$ with $i\neq l,l'$, so $\Gamma_k$ contains the complement of this matching, which is connected.
+\end{proof}
+
+The program \texttt{orbitals.py} checks Lemma~\ref{walk} and Theorem~\ref{finite} for small classical groups, cyclic, dihedral, symmetric and hyperoctahedral. For random supports it compares the connectivity of the graphs, the subgroups generated as in Proposition~\ref{classical}, and the convergence of the Ces\`aro averages of the convolution powers.
+
+An invariant partition of $X$ is a partition whose block functions span an invariant subalgebra of $C(X)$. By linear independence of the entries of the first column, this means that $\sum_{i\in B}u_{ik}=\sum_{i\in B}u_{ik'}$ for any block $B$, and any $k,k'$ in the same block. The partition with one block and the partition into points are always invariant, and we call them trivial. Classically, the invariant partitions are the systems of imprimitivity, and we obtain the following quantum version of Higman's criterion.
+
+\begin{thm}\label{higman}
+For a transitive quantum permutation group $G\subset S_N^+$ the following are equivalent.
+\begin{enumerate}
+\item The only invariant partitions of $X$ are the trivial ones.
+\item The orbital graphs $\Gamma_k$ with $k\neq1$ are all connected.
+\item All the points $k\neq1$ are inner faithful.
+\end{enumerate}
+\end{thm}
+\begin{proof}
+The unital $*$-subalgebras of $C(X)\simeq\mathbb C^N$ are the algebras of functions which are constant on the blocks of a partition, and the evaluation at $k$ agrees with the counit on such an algebra precisely when $k$ and $1$ are in the same block. If the block of $1$ is $\{1\}$, the invariance condition gives $u_{1k}=u_{1k'}$ for $k\neq k'$ in the same block, and since these projections are orthogonal, we would get $u_{1k}=0$, contradicting transitivity. Thus all blocks are then points. In other words, a nontrivial invariant partition has $1$ and some $k\neq1$ in the same block. Theorem~\ref{integral} now shows that (1) and (3) are equivalent, and Theorem~\ref{finite} shows that (2) and (3) are equivalent.
+\end{proof}
+
+For a classical transitive group on at least 2 points, primitivity also means that the point stabilizer is maximal. Indeed, the intermediate subgroups correspond to the invariant partitions, by taking the stabilizer of the block containing the base point.
+
+In the quantum case let $B$ be the block of $1$, and denote by $G_B$ the quantum subgroup defined by $u1_B=1_B\otimes1$. We still have $G_1\subset G_B$. Indeed, on $G_1$ we have $\sum_{i\in B}u_{ik}=1$ for $k\in B$, by comparison with the column of $1$. Thus the rectangle outside $B$ in these columns vanishes, and so does the opposite rectangle, by summing the rows and columns over $B$. Moreover $G_B\neq G$ for $B\neq X$, by transitivity. The following 2 examples show what can go wrong.
+
+\begin{prop}
+A transitive quantum permutation group with only trivial invariant partitions can have a nonmaximal point stabilizer. Also, for a nontrivial invariant partition the stabilizer of the block of $1$ can coincide with the stabilizer of $1$.
+\end{prop}
+\begin{proof}
+For $G=S_4^+$ we have only trivial invariant partitions, by Proposition~\ref{examples} and Theorem~\ref{higman}. On the other hand
+\[
+ G_1=S_3^+=S_3\subsetneq S_4\subsetneq S_4^+ .
+\]
+Indeed a magic unitary of size $3$ has commuting entries \cite{wang}, whereas at size $4$ we can use $2$ diagonal magic blocks of size $2$ built from noncommuting projections.
+
+For the second assertion we adapt the semidirect product construction in \cite{finiteperms}. Take $\Gamma=S_4$ and let $K=\mathbb Z_2$ act on $\Gamma$ by conjugation by $(23)$, exchanging the $2$ pairs
+\[
+ (a_0,b_0)=((12),(34)),\qquad (a_1,b_1)=((13),(24)).
+\]
+Write $\alpha$ for this action. The quantum group $G=\widehat\Gamma\rtimes K$ is given by $C(G)=C^*(\Gamma)\otimes C(K)$, with comultiplication
+\[
+ \Delta(g\otimes\delta_t)=\sum_{r+s=t}(g\otimes\delta_r)\otimes(\alpha_r(g)\otimes\delta_s).
+\]
+Each pair consists of $2$ commuting involutions generating a Klein group. For $x=(c,d)\in\mathbb Z_2^2$ put
+\[
+ p_i^x=\frac14(1+(-1)^ca_i)(1+(-1)^db_i),\qquad
+ u_{ix,jy}=p_i^{x+y}\otimes\delta_{i+j}.
+\]
+This gives a magic unitary on $K\times\mathbb Z_2^2$, since for each $i$ the $4$ projections $p_i^x$ are orthogonal, nonzero and sum to $1$. The comultiplication of $C^*(\Gamma)$ sends $p_i^x$ to $\sum_{y+z=x}p_i^y\otimes p_i^z$, and $\alpha_r(p_i^x)=p_{i+r}^x$. Thus
+\[
+ \Delta(u_{ix,jy})=\sum_{k,z}u_{ix,kz}\otimes u_{kz,jy}.
+\]
+Summing over $x$ gives $1\otimes\delta_{i+j}$, and summing over $j$ gives $p_i^{x+y}\otimes1$. We recover $a_i,b_i$ by Fourier inversion, and these generate $S_4$. Thus we have a transitive quantum permutation group on $8$ points.
+
+Partition the points $(i,c,d)$ according to $(i,c)$. This partition is invariant, since
+\[
+ \sum_d u_{i(c,d),j(e,f)}=\frac12(1+(-1)^{c+e}a_i)\otimes\delta_{i+j}.
+\]
+For the block $B$ of $(0,0,0)$, the equation $u1_B=1_B\otimes1$ at this point gives
+\[
+ \frac12(1+a_0)\otimes\delta_0=1 .
+\]
+Both commuting projection factors must be $1$. This kills $K$ and imposes $(12)=1$ in $\Gamma$. Since the conjugates of $(12)$ generate $S_4$, the block stabilizer is trivial, and so is the point stabilizer.
+\end{proof}
+
+The program \texttt{blocks.py} checks the $8$-point example by exact computation in $C(G)$.
+
+\section{No least affine image for 4 points}
+
+We ask for a smallest affine homogeneous subspace of a given sphere through which a model factors. We allow the acting compact quantum group to vary. We can even prescribe the same base point in every candidate space. The following example explains the difficulty with this question.
+
+\begin{thm}
+Put $p=(1,1,1,1)/2$ and consider the $2$ subsets of $S^3\subset\mathbb R^4$ given by
+\[
+ X=\frac12\{-1,1\}^4,\qquad
+ Y=\{x\in S^3\mid x_1+x_2+x_3-2x_4=1/2\}.
+\]
+They are affine homogeneous with base point $p$. The model given by diagonal evaluation at the points of $X\cap Y$ has no least affine homogeneous image.
+\end{thm}
+\begin{proof}
+The diagonal sign group acts transitively on $X$. The orthogonal group fixing $(1,1,1,-2)$ acts transitively on $Y$, since the component along this vector is prescribed and the perpendicular component has fixed length. Both are orbits of $p$ with $I=\{1,2,3,4\}$.
+
+If the last sign is positive, the first 3 signs must all be positive. If the last sign is negative, exactly one of the first 3 is positive. We obtain $Z=X\cap Y=\{p,a,b,c\}$, with
+\[
+ 2a=(1,-1,-1,-1),\quad 2b=(-1,1,-1,-1),\quad 2c=(-1,-1,1,-1).
+\]
+In this order the Gram matrix of $Z$ is
+\[
+ D=\begin{pmatrix}
+ 1&-1/2&-1/2&-1/2\\
+ -1/2&1&0&0\\
+ -1/2&0&1&0\\
+ -1/2&0&0&1
+ \end{pmatrix}.
+\]
+We claim that any affine quantum action on $Z$ fixes $p$. By Wang \cite{wang}, any action on 4 points is given by a magic unitary $v$ acting on the point masses. With $M$ the numerical matrix having the points as columns, the affine action gives $uM=Mv$ with the column convention. Thus $v^*Dv=D$ by unitarity of $u$, and since $v$ is unitary, $vD=Dv$. Since $v$ fixes the constant vector, it fixes
+\[
+ D(1,1,1,1)^t=(-1/2,1/2,1/2,1/2)^t .
+\]
+It follows that $v$ fixes the first coordinate vector. The point mass of $p$ is a nonconstant invariant function, excluding ergodicity.
+
+Finally take $\pi(f)=diag(f(p),f(a),f(b),f(c))$. A least image would be contained in both $X$ and $Y$, and hence in $Z$. Indeed its function algebra is a quotient by an ideal containing the 2 vanishing ideals, and their closed sum is the vanishing ideal of $Z$. Conversely all 4 characters occur in $\pi$, so the image would have to contain $Z$. This contradicts the preceding computation.
+\end{proof}
+
+The finite computations in this proof are also done by the program \texttt{points.py}. The obstruction concerns the given affine coordinates: abstractly a 4-point set admits many transitive actions, and the position of the points on the sphere distinguishes one of them.
+
+For comparison, if $G,H$ are fixed and we allow only the pointed subspaces $L/H$, Theorem~\ref{least} supplies a least image. In the classical case the induced model on this image is inner faithful for $L$, since the inverse image of the support generates $L$. Theorems~\ref{quotients} and \ref{separation} show why this last assertion needs the classical hypothesis.
+
+Does fixing the group suffice for existence of a least orbit? For a general homogeneous quotient space the answer is again negative. Here the allowed spaces are the orbits of the base point under quantum subgroups of the original group containing its point stabilizer.
+
+\begin{prop}
+There is a finite group dual $G$ with a classical homogeneous quotient space $G\to X$ having trivial point stabilizer, and a point of $X$ for which there is no least such orbit.
+\end{prop}
+\begin{proof}
+Put $\Gamma=S_4\times S_4$, $a=(12)$, $b=(34)$, and consider the subgroup
+\[
+ \Lambda=\langle x,y,z\rangle,\qquad
+ x=(a,1),\quad y=(1,a),\quad z=(b,b).
+\]
+We have $\Lambda\simeq\mathbb Z_2^3$. For $G=\widehat\Gamma$ we have the homogeneous quotient space $G\to X=\widehat\Lambda$, which is classical since $\Lambda$ is abelian. A quantum subgroup of $G$ is specified by a group quotient $q:\Gamma\to D$, and the corresponding orbit is the dual of $q(\Lambda)$. The stabilizer of the base point comes from the largest quotient killing $\Lambda$. Already $x,y$ normally generate $\Gamma$, so this stabilizer is trivial.
+
+Take the character with values $1,1,-1$ on $x,y,z$. Both coordinate projections $\Gamma\to S_4$ give orbits carrying it, since $a,b$ generate a Klein group. The first orbit imposes $y=1$ and the second imposes $x=1$. An orbit contained in both would therefore come from a quotient killing $x,y$, hence also $z$, which is impossible.
+\end{proof}
+
+This is an affine example as well. Use a diagonal fundamental representation with first entries $x,y,z$, completed by generators of $\Gamma$, and let $I=\{1,2,3\}$. Thus the hypothesis that the original space is $G/H$ in Theorem~\ref{least} cannot be dropped.
+
+It would be interesting to find classes of pointed affine homogeneous subspaces, specified by geometric conditions on the coordinates, which admit a least image for every model. One possibility is to retain more of the algebraic structure of the original model. We examine this next for the matrices coming from a crossed product.
+
+\section{Marked crossed products and traces}
+
+We now keep some extra information with the matrices. Let $\Gamma$ be a discrete group acting by automorphisms $\alpha_g$ on a unital $C^*$-algebra $B$. We use the full crossed product $B\rtimes\Gamma$, generated by $B$ and unitaries $u_g$ with $u_gu_h=u_{gh}$ and $u_gbu_g^*=\alpha_g(b)$. A model gives the pair
+\[
+ \rho(b)=\pi(b),\qquad V_g=\pi(u_g),\qquad
+ V_g\rho(b)V_g^*=\rho(\alpha_g(b)).
+\]
+We distinguish the coefficient algebra and the implementing group even if some of their images coincide.
+
+\begin{defn}
+A marked quotient is specified by surjections $q:B\to C$ and $s:\Gamma\to\Lambda$ and an action $\beta$ of $\Lambda$ on $C$ such that $q\alpha_g=\beta_{s(g)}q$ for all $g\in\Gamma$. Factorization of a model through this quotient means factorization of both parts of the covariant pair.
+\end{defn}
+
+When $B=C(X)$, the first quotient amounts to an invariant closed subspace of $X$. The kernel of the group quotient must act trivially on that subspace.
+
+\begin{thm}\label{marked}
+Every covariant model $(\rho,V)$ has a least marked quotient through which it factors. Its full crossed product is
+\[
+ \rho(B)\rtimes_{Ad} V(\Gamma),
+\]
+where the group has the discrete topology. The model has no proper marked quotient precisely when $\rho$ is faithful and $V$ is injective on $\Gamma$.
+\end{thm}
+\begin{proof}
+The ideal $\ker\rho$ is invariant. If $V_g=V_h$ then the induced automorphisms on $\rho(B)$ coincide. Thus the proposed action exists, and the inclusion of $\rho(B)$ and the unitaries $V_g$ form a covariant representation, giving the factorization. For every other factorization we have $\ker q\subset\ker\rho$ and $\ker s\subset\ker V$. The resulting maps from the other quotient onto this one intertwine the actions on the generators. This is the least quotient property, and gives the last assertion.
+\end{proof}
+
+We call such a model with no proper marked quotient inner faithful for the marking. For $B=\mathbb C$ this gives precisely the group dual case. For a general $B$ we can build the full crossed product from the marked images without knowing the source. One must take a new universal algebra for the covariance relations. Multiplying the matrices already in hand gives the ordinary image of the model, which can be smaller.
+
+\begin{prop}
+For the natural action of $S_3$ on $X=\{1,2,3\}$, diagonal functions and permutation matrices give an inner faithful marked model in $M_3(\mathbb C)$. We have
+\[
+ C(X)\rtimes S_3\simeq M_3(\mathbb C)\oplus M_3(\mathbb C),
+\]
+and the model kills one summand.
+\end{prop}
+\begin{proof}
+The 2 parts of the model are injective in the required senses. Choose $g_i$ with $g_i(1)=i$, taking $g_1=1$, and denote by $p_i$ the point masses. The elements $u_{g_i}p_1u_{g_j}^*$ form matrix units. The first corner is generated by $p_1u_hp_1$ for $h$ in the stabilizer $S_2$. These elements are independent by the regular representation, so the corner is $C^*(S_2)=\mathbb C\oplus\mathbb C$. On the first coordinate line the stabilizer acts trivially, selecting just the trivial summand.
+\end{proof}
+
+There is a variant when the coefficients are the functions on a compact quantum group. Here the quotients allowed on the 2 sides must be specified with some care.
+
+\begin{prop}\label{hopfbase}
+Suppose $B=C^u(G)$, with $\Gamma$ acting by automorphisms of the compact quantum group $G$. If on the coefficient side we only allow the restrictions to closed quantum subgroups $K\subset G$, the least marked quotient has coefficient algebra $C^u(H)$ with $H$ the Hopf image of $\rho$, and group $V(\Gamma)$. In particular the condition on $\rho$ becomes inner faithfulness on $G$.
+\end{prop}
+\begin{proof}
+On $Pol(G)$ let $\mathcal J$ be the largest Hopf $*$-ideal in $\ker\rho$. Covariance makes $\ker\rho$ invariant, so maximality makes $\mathcal J$ invariant. For $g\in\ker V$, all differences $\alpha_g(b)-b$ belong to $\ker\rho$. They generate a Hopf $*$-ideal, since
+\[
+ \Delta(\alpha_g-id)=
+ ((\alpha_g-id)\otimes\alpha_g+id\otimes(\alpha_g-id))\Delta
+\]
+and $\alpha_g$ commutes with the antipode and counit. Hence $\ker V$ acts trivially on the Hopf image. The quotient action extends to its full completion, and minimality follows from the 2 individual quotient properties.
+\end{proof}
+
+For instance let $\Gamma=\mathbb Z_2$ act trivially on $G=\widehat{\mathbb Z}_2$, and send both generators to the same nontrivial involution. Both markings are then inner faithful, although the model sends the product of the 2 generators to $1$. As a model of the dual of $\mathbb Z_2\times\mathbb Z_2$ it is not inner faithful. Keeping the 2 markings is an essential part of the assertion.
+
+The reconstruction in Theorem~\ref{marked} admits an integration formula. Suppose first that the marking is inner faithful in the sense of that theorem, and let $\tau$ be a faithful tracial state on $D=\pi(B\rtimes\Gamma)$. Then $\mu=\tau\rho$ is a faithful invariant trace on $B$. For matrix models with separable image such a trace always exists. Take a countable family of evaluations separating the image and a convex combination of their normalized traces with strictly positive weights. For $m\ge1$ put
+\[
+ \pi_m(b)=\rho(b)\otimes1^{\otimes(m-1)},\qquad
+ \pi_m(u_g)=V_g^{\otimes m}.
+\]
+The coefficient occurs just once. The other $m-1$ factors serve to distinguish the group elements.
+
+\begin{thm}
+The above formulas define representations of the full crossed product and
+\[
+ \lim_{l\to\infty}\frac1l\sum_{m=1}^l\tau^{\otimes m}\pi_m(bu_g)
+ =\delta_{g,1}\mu(b)
+\]
+for every $b\in B$, $g\in\Gamma$. The limit extends by continuity to the regular trace on the full crossed product. Its GNS von Neumann algebra is $\pi_\mu(B)''\rtimes\Gamma$ for the action induced by $\alpha$.
+\end{thm}
+\begin{proof}
+Conjugation by $V_g^{\otimes m}$ on the first formula gives the formula for $\alpha_g(b)$, proving covariance. For a monomial the state is
+\[
+ \tau^{\otimes m}\pi_m(bu_g)=\tau(\rho(b)V_g)\,\tau(V_g)^{m-1}.
+\]
+We have $|\tau(V_g)|\le1$, and $\tau(V_g)=1$ implies $\tau((1-V_g)^*(1-V_g))=0$, hence $V_g=1$. By injectivity this occurs just at $g=1$. The Ces\`aro averages of the powers of any other number in the closed disk tend to zero. Polynomial density and the norm bound one give convergence on the full algebra.
+
+For the GNS assertion, different group components are orthogonal, with
+\[
+ \left\|\sum_g b_gu_g\right\|_2^2=\sum_g\mu(b_g^*b_g).
+\]
+On $L^2(B,\mu)\otimes l^2(\Gamma)$ the identification $bu_g\to\widehat b\otimes\delta_g$ makes $B$ act by left multiplication. For $s\in\Gamma$ let $U_s\widehat b=\widehat{\alpha_s(b)}$, a unitary by invariance of $\mu$. Then $u_s$ acts by $U_s\otimes\lambda_s$. Conjugating by $\sum_g U_g^*\otimes e_{gg}$ gives
+\[
+ b\to\sum_g\alpha_{g^{-1}}(b)\otimes e_{gg},\qquad u_s\to1\otimes\lambda_s .
+\]
+This is the regular von Neumann crossed product.
+\end{proof}
+
+For a general model the same computation gives $\delta_{V_g,1}\tau(\rho(b))$. Thus the limiting state is pulled back from the regular trace of the least marked image. In the commutative case the von Neumann algebra is $L^\infty(Y,\mu)\rtimes V(\Gamma)$ with $C(Y)=\rho(C(X))$. The measure is supplied by the trace. The marking alone does not choose an invariant probability measure.
+
+We point out 2 features. First, the regular trace factors through the reduced crossed product. The full crossed product was recovered from the marking by universality, and the GNS construction need not be faithful on it. Second, if the only group element sent to a scalar is the identity, the powers themselves converge, since equality in $|\tau(V_g)|\le1$ forces $V_g$ to be scalar. For a one-dimensional character of $\mathbb Z$ given by an irrational rotation the averaging is indispensable.
+
+In the $S_3$ example let $s$ be the nontrivial element of the stabilizer. The projection $p_1(1-u_s)/2$ killed by the original model has limiting trace $1/6$. The new tensor factors have recovered the missing corner. For the quantum group version in Proposition~\ref{hopfbase} the same formula still uses $\tau\rho$ on the coefficient algebra. One would have to average on the quantum group as well to obtain its Haar state in general.
+
+Here the 2 averages can actually be performed independently. We give the formula since it makes clear which marking is used at each stage.
+
+\begin{prop}
+In Proposition~\ref{hopfbase} suppose $\rho$ is inner faithful, $V$ is injective and $\tau$ is a faithful tracial state on the model image. For $l,m\ge1$ put
+\[
+ \pi_{l,m}(b)=\rho^{\otimes l}\Delta^{(l-1)}(b)\otimes1^{\otimes m},
+ \qquad \pi_{l,m}(u_g)=V_g^{\otimes(l+m)}.
+\]
+These are representations, and the rectangular Ces\`aro averages of $\tau^{\otimes(l+m)}\pi_{l,m}$ converge on $bu_g$ to $\delta_{g,1}h(b)$ as both side lengths tend to infinity.
+\end{prop}
+\begin{proof}
+Covariance follows because the action preserves the comultiplication. At $g=1$ the result follows from Theorem~\ref{integral} applied to the group. Otherwise the value is a number depending on $l$ and bounded by $\|b\|$, times $\tau(V_g)^m$. Its average in $m$ tends to zero uniformly in $l$.
+\end{proof}
+
+\section{Free Stiefel manifolds and degree 4}
+
+Consider the free orthogonal group $O_N^+$ from \cite{wangfree}, with fundamental orthogonal matrix $u$ having self-adjoint entries. For $N\ge2$ and $1\le r<N$ let $B_r$ be the $C^*$-subalgebra of $C^u(O_N^+)$ generated by the first $r$ columns, and $\mathcal B_r$ its polynomial part. We use this concrete version of a free Stiefel manifold throughout. In particular we need no identification with a universal rectangular matrix algebra.
+
+Put $H=\mathbb C^N$, $W=span(e_1,\ldots,e_r)$, and denote by $Q$ the projection onto $W$. Write $R=\sum_i e_i\otimes e_i$. We recall the description of the irreducibles from \cite{orth}. The space $H_n\subset H^{\otimes n}$ is the intersection of the kernels of the contractions $R^*$ on adjacent legs, and $p_n$ is its orthogonal projection. The restrictions $u_n$ of $u^{\otimes n}$ to $H_n$ form the list of irreducibles, starting at $H_0=\mathbb C$.
+
+\begin{lem}\label{columns}
+The column spaces of $\mathcal B_r$ are
+\[
+ K_n=p_n(W^{\otimes n})
+\]
+for every $n\ge1$.
+\end{lem}
+\begin{proof}
+The products of $l$ generators are coefficients of $u^{\otimes l}$ with input in $W^{\otimes l}$. Decomposing $u^{\otimes l}$, we must apply to these inputs all intertwiners from $u^{\otimes l}$ to $u_n$. They are spanned by the noncrossing pair maps followed by $p_n$. An output cup is killed by $p_n$. In its absence the map contracts input pairs and leaves the remaining legs in $W$. Conversely $p_n$ itself occurs at $l=n$.
+\end{proof}
+
+In order to detect a column of high degree from the first 2 degrees, we will contract it with its adjoint, leaving only the first index on either side. For a unit vector $\xi\in H^{\otimes n}$ write
+\[
+ (D_\xi)_{ij}=\sum_L\xi_{iL}\overline{\xi_{jL}},
+\]
+where $L$ runs over the last $n-1$ indices. This is a positive matrix of trace one. We need to know that it is not scalar.
+
+\begin{lem}\label{density}
+Suppose $2r<N$. For every unit vector $\xi\in K_n$, $n\ge1$, we have
+\[
+ Tr(QD_\xi)\ge1-\frac r{N-1}>\frac rN .
+\]
+In particular $D_\xi\ne1_N/N$.
+\end{lem}
+\begin{proof}
+At $n=1$ the left hand side is one. For $n\ge2$ write $d_j=\dim H_j$, with $d_0=1$, $d_1=N$ and $d_j=Nd_{j-1}-d_{j-2}$. The Jones-Wenzl recursion, in the form used by Freslon and Vergnioux \cite{fv}, gives on $H\otimes H_{n-1}$
+\[
+ p_n=1-\frac{d_{n-2}}{d_{n-1}}CC^*,\qquad
+ C=(1\otimes p_{n-1})(R\otimes1_{H_{n-2}}).
+\]
+Here $R$ denotes also the map sending $1$ to $R$. The ratio is at most $1/(N-1)$ by induction. On $W\otimes H_{n-1}$ the norm of $C^*$ is at most $\sqrt r$, since the first contraction uses only $\sum_{i\le r}e_i\otimes e_i$.
+
+Write $\xi=p_n\eta$ with $\eta\in W^{\otimes n}$ and set $\chi=(1\otimes p_{n-1})\eta$. Then $\chi\in W\otimes H_{n-1}$ and $p_n\chi=\xi$. Consequently
+\[
+ 1=\langle p_n\chi,\chi\rangle\ge\left(1-\frac r{N-1}\right)\|\chi\|^2 .
+\]
+On the other hand $1=|\langle\xi,\chi\rangle|\le\|(Q\otimes1)\xi\|\cdot\|\chi\|$. Squaring gives the first estimate. The strict inequality follows from $2r\le N-1$.
+\end{proof}
+
+The bound is not sharp, as one can see with the program \texttt{columns.py}, which computes the minimum of $Tr(QD_\xi)$ over the unit vectors of $K_n$ for small $N,r,n$, and also checks the above recursion numerically.
+
+There is a useful simplification here. The complement of $W$ can be rotated freely without changing $\xi$. It follows that the nonscalar part of $D_\xi$ can be measured entirely with the columns we have retained.
+
+\begin{thm}\label{frames}
+Let $2r<N$, let $\pi$ be a model of $B_r$, let $J:\mathbb C^r\to H$ be the inclusion and put $X_{ia}=\pi(u_{ia})$ for $a\le r$. The following conditions are equivalent.
+\begin{enumerate}
+\item The model is relatively inner faithful.
+\item There is no nonzero $\xi\in K_2$ with $\pi(u_2\xi)=\xi\otimes1$.
+\item The equation $X(A\otimes1)X^*=JAJ^*\otimes1$ has only the zero solution in $M_r(\mathbb C)$.
+\end{enumerate}
+In the last test it suffices to consider orthogonal projections $A$.
+\end{thm}
+\begin{proof}
+View $H\otimes H$ as matrices by $e_i\otimes e_j\to e_{ij}$. Then $p_2$ subtracts the scalar part, and $u^{\otimes2}$ acts on numerical matrices by $D\to uDu^t$. The map $A\to p_2(JAJ^*)$ is injective since $r<N$, and has range $K_2$. The scalar part is fixed. This proves the equivalence of (2) and (3), and (1) implies (2).
+
+If (1) fails, take a unit vector $\xi\in K_n$ as in Theorem~\ref{integral}, with $n\ge1$. Put $y=u^{\otimes n}\xi$. Its entries belong to $\mathcal B_r$. Summing from the last index towards the first, the orthogonality relations give
+\[
+ \sum_L y_{iL}y_{jL}^*=(uD_\xi u^t)_{ij}.
+\]
+Indeed at each step the 2 entries with the summation index are neighbors, due to the reversal in the adjoint. Applying the model to the left hand side gives $(D_\xi)_{ij}1$.
+
+Now $\xi$ is fixed by $diag(1_r,g)^{\otimes n}$ for every $g\in O_{N-r}$, by Lemma~\ref{columns}, since this action fixes $W$ pointwise and commutes with $p_n$. Thus $D_\xi$ commutes with $diag(1_r,g)$ and has the form $\lambda 1_N+JAJ^*$. By Lemma~\ref{density} we have $A\ne0$. Removing the scalar term in the last identity gives $X(A\otimes1)X^*=JAJ^*\otimes1$, contradicting (3). This computation uses only the model on the retained columns.
+
+Finally $X^*X=1_r$. Both sides of the test are therefore $*$-homomorphisms in $A$. From a nonzero solution one obtains $A^*A$ and then its support projection by polynomial calculus with zero constant term.
+\end{proof}
+
+The proof of (2) $\Leftrightarrow$ (3) used only $r<N$, a fact we will use also for the wider frames. For instance the classical frame with columns $e_2,\ldots,e_{r+1}$ passes the test. A nonzero solution would give a nonzero subspace of $W$ invariant under the shift $e_i\to e_{i+1}$ on $W$. Successive shifts of a vector with last nonzero coordinate at $i$ leave $W$ after $r+1-i$ steps.
+
+How far must we go when $2r\geq N$? The answer comes from keeping the first $2$ indices in the contraction above. In what follows a fixed column in degree $n$ means a nonzero $\xi\in K_n$ with $\pi(u_n\xi)=\xi\otimes1$.
+
+\begin{thm}\label{degreefour}
+For $1\leq r<N$ a model of $B_r$ is relatively inner faithful precisely when it has no fixed column in degrees $2$ and $4$.
+\end{thm}
+\begin{proof}
+Suppose both tests pass. A fixed column in degree $1$ would give one in degree $2$ by taking the projection onto its span, as in Theorem~\ref{frames}. Assume that $\xi\in K_n$ is a fixed unit vector with $n\geq3$, and set
+\[
+ D_{ij,kl}=\sum_L\xi_{ijL}\overline{\xi_{klL}},
+ \qquad y=u^{\otimes n}\xi .
+\]
+Then $D=p_2Dp_2$ and $Tr(D)=1$. Contracting the last $n-2$ indices gives
+\[
+ (u^{\otimes2}D(u^{\otimes2})^*)_{ij,kl}
+ =\sum_L y_{ijL}y_{klL}^* .
+\]
+Thus the entries on the left belong to $\mathcal B_r$ and are sent to $D_{ij,kl}1$ by the model. In other words the vectorization of $D$ gives a column of $u_2\otimes\bar u_2$ fixed by the model. By the fusion rule $u_2\otimes\bar u_2\simeq1\oplus u_2\oplus u_4$, its components in degrees $2,4$ vanish. Indeed applying the corresponding intertwiners gives columns with entries still in $\mathcal B_r$ and still fixed by the model. Schur's lemma now gives $D=p_2/(N^2-1)$.
+
+Take $e=e_N$ and write $T_j:H_{j-1}\to H_j$ for $v\to p_j(e\otimes v)$, with $S_j=T_j^*$ the slice on the first leg by $e$. Since $p_2=1-RR^*/N$, the formula for $D$ gives
+\[
+ \|S_n\xi\|^2=\frac1N,\qquad
+ \|S_{n-1}S_n\xi\|^2=\frac1{N(N+1)} .
+\]
+At $N=2$ we have $r=1$. Apply the orthogonal map $Fe_1=e_2$, $Fe_2=-e_1$ on the even legs only. Each adjacent cup becomes antisymmetric up to sign, so $H_n$ becomes the symmetric tensor space. By Lemma~\ref{columns}, $\xi$ becomes, up to phase, the normalized sum of all the elementary tensors with $a=\lceil n/2\rceil$ entries $e_1$ and $b=\lfloor n/2\rfloor$ entries $e_2$. The probability of seeing $e_2,e_2$ on the first $2$ legs before this change is the probability of seeing $e_2,e_1$ afterwards. This gives
+\[
+ \|S_{n-1}S_n\xi\|^2=\frac{ab}{n(n-1)}>\frac14,
+\]
+contradicting the value $1/6$ above.
+
+Suppose now $N\ge3$. With $C_j$ the map $C$ of Lemma~\ref{density} in degree $j$, we have $(\langle\,\cdot\,,e\rangle\otimes1)C_j=T_{j-1}$. Thus the Jones-Wenzl recursion gives
+\[
+ T_j^*T_j=1-c_jT_{j-1}T_{j-1}^*\geq\frac12\,1,
+ \qquad c_j=\frac{d_{j-2}}{d_{j-1}}\leq\frac1{N-1}
+\]
+for $j\geq2$. Write $\xi=p_n\chi$ with $\chi\in W\otimes H_{n-1}$ as in Lemma~\ref{density}. The first slice of $\chi$ vanishes since $e\perp W$, so that
+\[
+ S_n\xi=-c_nT_{n-1}C_n^*\chi .
+\]
+On the range of $T_{n-1}$ we have $\|S_{n-1}v\|^2\geq\|v\|^2/2$, by the same lower bound on the squared singular values. This contradicts the $2$ slice norms above.
+\end{proof}
+
+In particular, for a relatively inner faithful model the powers converge without averaging by Proposition~\ref{powers}, since $d_n>1$ for every $n\ge1$.
+
+We can now decide exactly when degree $2$ alone suffices. Put $V=W^\perp$, $m=N-r$ and consider the numerical algebra
+\[
+ \mathcal D=End(W)\oplus\mathbb C 1_V\subset End(H).
+\]
+Its traceless part is $K_2$, under the matrix identification used above. For $a\in\mathcal D$ put $\delta(a)=\pi(uau^t)$, applying $\pi$ entrywise. This makes sense since $a$ is scalar plus a matrix supported on $W$. The map $\delta$ is a unital $*$-homomorphism preserving $Tr$, by orthogonality.
+
+\begin{lem}\label{preserved}
+Suppose the model passes the test in degree $2$. It fails in degree $4$ precisely when there is a nonscalar unital $*$-subalgebra $\mathcal A\subset\mathcal D$ with
+\[
+ \delta(\mathcal A)\subset\mathcal A\otimes\pi(B_r).
+\]
+In this case $N=k\dim\mathcal A$ for an integer $k\geq m$.
+\end{lem}
+\begin{proof}
+Consider the unital $*$-algebra $\mathcal F\subset End(H_2)$ of those $M$ for which $u_2Mu_2^*$ has entries in $\mathcal B_r$ and is mapped to $M\otimes1$ by $\pi$. By the fusion rule used above, failure in degree $4$ is equivalent to $\mathcal F\neq\mathbb C p_2$. Here and below we extend $M$ by zero on $\mathbb C R$. The identification of $u_2\otimes\bar u_2$ with a subrepresentation of $u^{\otimes4}$ uses the order $i,j,l,k$ for the entry $M_{ij,kl}$, due to the adjoint.
+
+Every $M\in\mathcal F$ is a multiple of $p_2$ plus a vector in $K_4=p_4(W^{\otimes4})$. In particular its entries have the form
+\[
+ M_{ij,kl}=\eta_{ijlk}+\delta_{ij}A_{lk}+\delta_{jl}B_{ik}
+ +\delta_{lk}C_{ij}+\lambda\delta_{ij}\delta_{lk}+\mu\delta_{ik}\delta_{jl}
+\]
+with $\eta\in W^{\otimes4}$ and $A,B,C$ supported on $W$. Indeed the noncrossing pair maps in $p_4$ leave either $4$ legs in $W$, one adjacent cup and $2$ legs in $W$, or one of the $2$ noncrossing pairings of $4$ points. The scalar term from $p_2$ is included in the last $2$ summands.
+
+On $V\otimes W$ the operator $M$ acts by $\mu$, giving a character of $\mathcal F$. If $\mathcal F$ is nonscalar, take a nonzero orthogonal projection $P$ in the kernel of this character. Write $d=\dim P(H_2)$. Contracting the second index in $u_2Pu_2^*$ shows that the column of $Tr_2(P)$ for $u^{\otimes2}$ has entries in $\mathcal B_r$ and is fixed by the model. Indeed $\sum_j(u^{\otimes2}P(u^{\otimes2})^*)_{ij,kj}=(uTr_2(P)u^t)_{ik}$ by cancellation of the middle pair. Hence $Tr_2(P)=(d/N)1$ by the test in degree $2$.
+
+By the entry formula with $\mu=0$, $P$ kills $V\otimes W$ and the orthogonal complement of $R_V=\sum_{i>r}e_i\otimes e_i$ in $V\otimes V$. Consequently
+\[
+ \frac{md}{N}=Tr((1_V\otimes1)P)
+ =\frac{\langle PR_V,R_V\rangle}{m}<1 ,
+\]
+where $1_V$ denotes the projection onto $V$. Equality is excluded since $P$ kills $R$ and $\langle R_V,R\rangle=m$. On $W\otimes V$ the formula gives $B\otimes1_V$, with $B$ a projection. If $B$ fixes a unit vector $b$, then $\langle Tr_2(P)b,b\rangle\geq m$, contradicting $d/N<1/m$. Thus $B=0$ and
+\[
+ P(H_2)\subset (W^{\otimes2}+\mathbb C R_V)\cap H_2=K_2 .
+\]
+
+Take a trace-orthonormal basis $a_1,\ldots,a_d$ of this range. Let $Y$ have columns $\delta(a_j)$, viewed as vectors. Then $YY^*=P\otimes1$ by the defining identity of $\mathcal F$, so $(P\otimes1)Y=Y$. Thus the unital $*$-algebra generated by the $a_j$ is preserved by $\delta$. Conversely, given such an algebra $\mathcal A$, take for $P$ the orthogonal projection onto its traceless part. The images of a trace-orthonormal basis of this part have a square isometric coefficient matrix, since $\delta$ preserves the trace. It is unitary by evaluation at each point of the parameter space. Since the basis lies in $K_2$, the entries of $u_2Pu_2^*$ are in $\mathcal B_r$, and unitarity gives $P\in\mathcal F$. We have $0\neq P\neq p_2$ since $K_2\neq H_2$.
+
+Finally take a trace-orthonormal basis $(f_i)$ of $\mathcal A$. The same unitarity gives $\delta(z)=z\otimes1$ for $z=\sum_i f_if_i^*$. Hence $z$ is scalar by the test in degree $2$. Write $\mathcal A=\bigoplus_j M_{s_j}(\mathbb C)$, acting on $H$ with multiplicities $k_j$. Using the matrix units divided by $\sqrt{k_j}$ as basis shows that $z$ equals $s_j/k_j$ on the $j$-th summand. The character on $V$ has multiplicity $k\geq m$, so $k_j=ks_j$ for all $j$, giving $N=k\sum_j s_j^2$.
+\end{proof}
+
+The divisibility condition is attained by ordinary permutation matrices.
+
+\begin{thm}
+For $1\leq r<N$, the degree $2$ test suffices for every model of $B_r$ if and only if $N$ has no proper divisor $k\geq N-r$. In particular for $N$ prime it suffices up to $r=N-2$.
+\end{thm}
+\begin{proof}
+One implication follows from Theorem~\ref{degreefour} and Lemma~\ref{preserved}. Conversely write $N=kt$ with $t\geq2$ and $k\geq N-r$. Divide the coordinate basis into $t$ blocks of size $k$, the last containing all basis vectors of $V$. Take an $N$-cycle $g$ rotating the blocks, by listing their first vectors in order, then their second vectors, and so on. No nonzero subspace of $W$ is $g$-invariant, since every coordinate eventually passes through $V$. Thus evaluation at $g$ passes the test in degree $2$. But the algebra of diagonal matrices constant on each block is contained in $\mathcal D$ and preserved by conjugation by $g$. Lemma~\ref{preserved} gives the failure in degree $4$.
+
+Explicitly, writing $R_a$ for the sum of $e_i\otimes e_i$ over block $a$, we have a fixed column
+\[
+ \xi=p_4\left(\sum_{a=1}^t R_a\otimes R_a\right).
+\]
+Indeed $R_t=R-\sum_{a<t}R_a$ and $p_4$ kills $R$ on either outer pair, giving $\xi\in K_4$. Its scalar product with $(e_i+ie_j)^{\otimes4}\in H_4$ is $2$ for $i,j$ in distinct blocks.
+\end{proof}
+
+At the first even boundary there is an obstruction for whole families of models.
+
+\begin{prop}
+If $N=2r$ and $X_{ia}=0$ for $i\le r$, the model passes the test in degree $2$ and fails in degree $4$.
+\end{prop}
+\begin{proof}
+The equation of Theorem~\ref{frames} has its $2$ sides supported on complementary blocks, so only $A=0$ works. The bottom block of $X$ is a square isometry over $M_K(C(T))$, hence unitary by evaluation. Thus $\delta(Q)=(1-Q)\otimes1$. Apply Lemma~\ref{preserved} to the algebra spanned by $Q,1-Q$.
+\end{proof}
+
+There is a direct procedure for testing a given model. Start with $\mathcal D_0=\mathcal D$ and put
+\[
+ \mathcal D_{j+1}=\{a\in\mathcal D_j\mid\delta(a)\in\mathcal D_j\otimes\pi(B_r)\}.
+\]
+These are decreasing unital $*$-algebras. Since $\dim\mathcal D=r^2+1$, after at most $r^2$ strict inclusions we obtain the largest preserved algebra. The model is relatively inner faithful precisely when this algebra is scalar. Indeed a failure in degree $2$ already gives a nonscalar fixed matrix, and otherwise Theorem~\ref{degreefour} and Lemma~\ref{preserved} apply. For a finite parameter set this procedure uses only linear algebra.
+
+For instance, at $N=5$ the degree $2$ test suffices at $r=3$ but fails in general at $r=4$. The program \texttt{stiefel.py} counts distinct permutation frames in small dimensions and checks fixed columns directly. The program \texttt{divisors.py} compares the decreasing algebras with the block construction. The following counts are for distinct ordered permutation frames passing degree $2$ and failing degree $4$.
+\[
+ \begin{array}{|c|c|c|c|c|c|c|}
+ \hline
+ N\backslash r&1&2&3&4&5&6\\
+ \hline
+ 2&1&-&-&-&-&-\\
+ \hline
+ 3&0&2&-&-&-&-\\
+ \hline
+ 4&0&2&6&-&-&-\\
+ \hline
+ 5&0&0&0&24&-&-\\
+ \hline
+ 6&0&0&6&72&120&-\\
+ \hline
+ 7&0&0&0&0&0&720\\
+ \hline
+ \end{array}
+\]
+For these counts the iteration can be done without any approximation. For a permutation $g$ the degree $2$ test says that every cycle meets the omitted set of indices $V_0=\{r+1,\ldots,N\}$. The largest preserved algebra is the intersection of the conjugates of $\mathcal D$ under all powers of $g$. Since the sets $g^jV_0$ cover the indices, this intersection consists of the diagonal matrices constant on each of these sets. Thus we just count the connected components obtained by joining the indices in each $g^jV_0$. The program \texttt{frames.py} recomputes the row $N=6$ from the fixed columns in degrees $2,3,4$, and tests Theorem~\ref{degreefour} on random models, including the $2$ by $2$ models of $O_N^*$ from Section 9.
+
+The restriction $r<N$ matters. For the full group $O_N^+$ at $N\ge3$ the quotient $O_N^*$ has the same fixed vectors through degree $5$, and acquires the crossing pairing joining opposite points in degree $6$, by the pairing description in \cite{halfgroup}. Indeed, in the $2$ by $2$ model over $U_N$ described in Section 9, an even tensor power gives the $2$ alternating tensor products of the fundamental unitary and its conjugate. Through degree $4$ their fixed spaces are spanned by the noncrossing pairings, and in degree $6$ the extra pairing is independent for $N\ge3$. Odd powers have no fixed vectors, by evaluating at $-1_N$. Thus this matrix model already makes the distinction. The program \texttt{stiefel.py} checks the projection of the extra pairing at $N=3$.
+
+For the partial isometry coordinates $\sum_{s\le L}a_{is}\otimes b_{js}^*$ of Section 2 we do not know when there is a finite degree bound for relative inner faithfulness. There are now $2$ families of indices, and contracting one family while retaining the other is a natural first test.
+
+\section{Zonal polynomials and 3 spheres}
+
+For a single column we write $x_i=u_{i1}$. Here we can identify the orbit algebra with the universal algebra of the free real sphere, including at the level of the full norms, compare \cite{book}. We give the argument in order to specify exactly which models the test covers.
+
+\begin{prop}
+At $N\ge2$ the morphism from the universal algebra
+\[
+ C(S^{N-1}_{\mathbb R,+})=C^*(x_1,\ldots,x_N\mid x_i=x_i^*,\ \sum_i x_i^2=1)
+\]
+to $B_1$ given by $x_i\to u_{i1}$ is an isomorphism.
+\end{prop}
+\begin{proof}
+In degree $n$ write a homogeneous polynomial as $c^*x^{\otimes n}$. The orthogonal complement of $H_n$ is the sum of the spaces obtained by inserting $R$ at 2 consecutive positions. Each such insertion shortens the polynomial by $2$, by the sphere relation. Thus every polynomial is a sum of terms with $c\in H_n$ in the respective degrees.
+
+On the first column these terms become coefficients of $u_n$ with input $p_n e_1^{\otimes n}$. This input is nonzero, since $(e_1+i e_2)^{\otimes n}$ belongs to $H_n$ and has nonzero scalar product with $e_1^{\otimes n}$. For a fixed nonzero input the coefficients belonging to a basis of output vectors are linearly independent by Schur orthogonality. Different degrees belong to inequivalent irreducibles. This proves injectivity on polynomials. Proposition~\ref{expect} now gives equality of the full norms.
+\end{proof}
+
+In this case our test uses just the square of the coordinate at the base point.
+
+\begin{cor}\label{point}
+For $N\ge3$ a model of the first column of $O_N^+$ recovers the invariant integral by Ces\`aro convolution if and only if $\pi(x_1^2)\ne1$. In particular evaluation at $e_2$ has this property.
+\end{cor}
+\begin{proof}
+The only nonzero projection in $M_1(\mathbb C)$ is $1$. Thus failure means that $\pi(x_ix_j)=\delta_{i1}\delta_{j1}1$ for all $i,j$. The single equality $\pi(x_1^2)=1$ suffices, since the remaining squares are positive and sum to zero. A permutation matrix gives the character at $e_2$.
+\end{proof}
+
+On the free sphere the convolution powers can be computed explicitly. Let $d_n=\dim H_n$, with $d_{-1}=0$, and consider the zonal elements
+\[
+ \varphi_n=\langle u_n\xi_n,\xi_n\rangle,\qquad
+ \xi_n=\frac{p_ne_1^{\otimes n}}{\|p_ne_1^{\otimes n}\|},
+\]
+where $\langle u_n\xi,\xi\rangle=\sum_{ij}\bar\xi_i(u_n)_{ij}\xi_j$. By Lemma~\ref{columns} the vector $\xi_n$ spans $K_n$, so $\varphi_n$ is a polynomial in the coordinates, with $\varepsilon(\varphi_n)=1$ and $\varphi_1=x_1$.
+
+The recurrence below is due to Das, Franz and Wang \cite{dfw}. In their notation $P_n=q_n^+$ and $d_ns_n=a_{n-1}$. We recall the column argument to fix the normalization for convolution powers.
+
+\begin{prop}\label{zonal}
+At $N\geq2$ we have $\varphi_n=P_n(x_1)$, where $P_0=1$, $P_1=t$ and $tP_n=(1-s_n)P_{n+1}+s_nP_{n-1}$, with
+\[
+ s_{2k}=\frac{d_{k-1}(d_k-d_{k-1})}{d_{2k}},\qquad
+ s_{2k-1}=\frac{d_{k-1}(d_{k-1}-d_{k-2})}{d_{2k-1}}.
+\]
+Moreover $h(P_m(x_1)P_n(x_1))=\delta_{mn}/d_n$ for all $m,n$.
+\end{prop}
+\begin{proof}
+Since $\xi_n$ is real and invariant under reversing the order of the legs, $\varphi_n$ is self-adjoint, and Schur orthogonality gives $h(\varphi_m\varphi_n)=\delta_{mn}/d_n$. Now $x_1\varphi_n$ is the coefficient of $u\otimes u_n$ at the unit vector $x=e_1\otimes\xi_n$. We have $H\otimes H_n=H_{n+1}\oplus V(H_{n-1})$, with $V$ an isometric intertwiner, and by the proof of Lemma~\ref{columns} the components of $x$ are multiples of $\xi_{n+1}$ and of $V\xi_{n-1}$. Thus
+\[
+ x_1\varphi_n=a_n\varphi_{n+1}+b_n\varphi_{n-1},
+\]
+with $a_n,b_n\geq0$, and $a_n+b_n=1$ by applying the counit. Multiplying by $\varphi_{n+1}$, and using the trace property of $h$ and $\varphi_{n+1}x_1=(x_1\varphi_{n+1})^*$, gives $a_n/d_{n+1}=b_{n+1}/d_n$.
+
+With $a_0=1$, $b_0=0$ and $a_0/d_1=b_1/d_0$ by the same calculation, the numbers $c_n=b_nd_n$ satisfy $c_{n+1}=d_n-c_n$. The fusion rules of $O_N^+$ from \cite{orth} give $d_k^2-d_{k-1}^2=d_{2k}$ and $d_{k-1}(d_k-d_{k-2})=d_{2k-1}$, and so $c_n=s_nd_n$ by induction. Since $a_n=c_{n+1}/d_n>0$, the relation above determines $\varphi_{n+1}$, and we obtain $\varphi_n=P_n(x_1)$.
+\end{proof}
+
+At $N=2$ we have $d_n=n+1$, and $P_n(t)$ differs from the Chebyshev polynomial $\cos(n\theta)$, $t=\cos\theta$, of the classical circle from degree $3$ on. The polynomials $P_n$ control the convolution powers of any model of the free sphere.
+
+\begin{thm}\label{freepoints}
+Let $\pi$ be a model of $B_1$ at $N\geq2$, with $X_1=\pi(x_1)$, and $\varphi=\tau\pi$ with $\tau$ faithful on the image. Then $\varphi^{*s}(\varphi_n)=\tau(P_n(X_1))^s$, and the invariant integral is recovered by Ces\`aro convolution precisely when $P_n(X_1)\neq1$ for every $n\geq1$. At a point $y\in S^{N-1}_{\mathbb R}$ these numbers are the values $P_n(y_1)$, and at $y=e_2$ they vanish for $n$ odd, while $P_{2k}(0)=(-1)^k/(d_k-d_{k-1})$.
+\end{thm}
+\begin{proof}
+With the notations from the proof of Theorem~\ref{integral}, $M=(id\otimes\varphi)(v)$ is the operator of rank at most one given by $\xi\to\langle\xi,\xi_n\rangle\varphi(u_n\xi_n)$, and $\langle M\xi_n,\xi_n\rangle=\varphi(\varphi_n)=\tau(P_n(X_1))$ by Proposition~\ref{zonal}. Thus $M^s=\tau(P_n(X_1))^{s-1}M$, which gives the formula for the powers. Also, $M$ has a nonzero fixed vector precisely when $\tau(P_n(X_1))=1$, and since $P_n(X_1)=\pi(\varphi_n)$ is a self-adjoint contraction and $\tau$ is faithful, this means $P_n(X_1)=1$. Theorem~\ref{integral} gives the second assertion.
+
+The polynomial $P_n$ has the parity of $n$. At $t=0$ the recurrence gives $P_{n+1}(0)=-s_nP_{n-1}(0)/(1-s_n)$, and the identities in the proof of Proposition~\ref{zonal} give $s_{2j-1}/(1-s_{2j-1})=(d_{j-1}-d_{j-2})/(d_j-d_{j-1})$. The product telescopes to the stated value.
+\end{proof}
+
+At $N=2$ we obtain a complete test for the free circle.
+
+\begin{cor}
+For the free circle a model is relatively inner faithful if and only if $X_1^3\ne X_1$. Whenever this holds, convolution powers converge without averaging.
+\end{cor}
+\begin{proof}
+By Theorem~\ref{degreefour} we need only degrees $2,4$. The corresponding polynomials are
+\[
+ P_2(t)=2t^2-1,\qquad P_4(t)=1-6t^2+6t^4.
+\]
+Thus $P_2(X_1)=1$ implies $P_4(X_1)=1$, and the latter is equivalent to $X_1^3=X_1$ by functional calculus. Apply the fixed vector calculation of Theorem~\ref{freepoints} and Proposition~\ref{powers}.
+\end{proof}
+
+In particular $e_2$ fails in degree $4$ at $N=2$. Classically the elements of $O_2$ sending $e_1$ to $e_2$ generate the dihedral group of order $8$. At $N\ge3$ the differences $d_k-d_{k-1}$ increase, giving $|P_n(0)|\le1/(N-1)$ for every $n\ge1$. The program \texttt{zonal.py} checks the polynomial formulas against the tensor projections at sample points for $2\le N\le5$.
+
+Consider now the classical and half-liberated versions of the same column. In the latter the generators satisfy $abc=cba$ for any 3 of them. The standard realization of the half-liberated sphere due to Bichon \cite{bichon} is
+\[
+ x_i(z)=\begin{pmatrix}0&z_i\\ \bar z_i&0\end{pmatrix},\qquad
+ z\in S^{N-1}_{\mathbb C}.
+\]
+It is faithful, as recalled below. The matrices with $z_i$ replaced by $g_{ij}$ for $g\in U_N$ form an orthogonal matrix of half-commuting entries. Indeed a product of 3 off-diagonal matrices involves $a\bar b c$ and its conjugate, and the 2 orthogonality equations follow from unitarity of $g$. Thus the column realization inside $O_N^*$ gives the full half-liberated sphere.
+
+For general points we need the following elementary fact on compact Lie groups.
+
+\begin{lem}\label{subgroups}
+Let $N\geq3$, and let $K\subset U_N$ be a closed subgroup containing $U_{N-1}$, embedded as the stabilizer of $e_1$, and an element $g$ with $ge_1\notin\mathbb Te_1$. Then $K=U_N$. Similarly, a closed subgroup of $O_N$ containing $O_{N-1}$ and an element $g$ with $ge_1\neq\pm e_1$ is $O_N$.
+\end{lem}
+\begin{proof}
+Under $U_{N-1}$ we have $\mathfrak u_N=\mathfrak u_{N-1}\oplus i\mathbb R e_{11}\oplus V$, where $V\simeq\mathbb C^{N-1}$ consists of the antihermitian matrices supported by the first row and column, with zero corner. The module $V$ is irreducible, and the scalars $\lambda1_{N-1}$ act on $V$ by rotations without fixed vectors, and trivially on the other summands. Thus the Lie algebra $\mathfrak k\supset\mathfrak u_{N-1}$ of $K$ either contains $V$, or is contained in $\mathfrak u_{N-1}\oplus i\mathbb R e_{11}$. In the first case $\mathfrak k$ contains $[V,V]$, which has a nonzero component on $ie_{11}$, so $\mathfrak k=\mathfrak u_N$ and $K=U_N$. In the second case the identity component of $K$ is $U_{N-1}$ or $U_{N-1}\times U_1$. Since $N-1\geq2$, its only invariant line is $\mathbb C e_1$, and as $g$ normalizes it, $g$ preserves $\mathbb C e_1$, a contradiction. The orthogonal case is similar, with $\mathfrak{so}_N=\mathfrak{so}_{N-1}\oplus\mathbb R^{N-1}$, the element $-1_{N-1}$ separating the summands, and the reflections in $O_{N-1}$ completing $SO_N$ to $O_N$.
+\end{proof}
+
+For the half-liberated sphere it suffices to follow the even products. This gives a common test for arbitrary models of the $3$ spheres.
+
+\begin{thm}
+For $N\ge3$ a model of the classical, half-liberated or free real sphere, with the respective action of $O_N$, $O_N^*$ or $O_N^+$, is relatively inner faithful precisely when $X_1^2\ne1$. In particular evaluation at $y\in S^{N-1}_{\mathbb R}$ has this property precisely when $y\ne\pm e_1$.
+\end{thm}
+\begin{proof}
+If $X_1^2=1$ the other coordinates vanish. Thus the model agrees with the counit on the nonscalar invariant algebra of even polynomials. Conversely, for the free case use Corollary~\ref{point}. In the classical case the support contains a point $y\ne\pm e_1$ and we can apply Proposition~\ref{classical} and Lemma~\ref{subgroups}.
+
+For the half-liberated case suppose $\mathcal C$ is an invariant polynomial subalgebra on which the model agrees with the counit. It is stable under simultaneous change of sign, by the action of $-1_N$. If its even part is scalar it is scalar. Indeed a nonzero self-adjoint odd element would square to a strictly positive constant, which is impossible on restriction to the connected real sphere, where an odd real function must vanish somewhere.
+
+Identify the even algebra of the sphere with $C(P^{N-1}_{\mathbb C})$ by $x_ix_j\to z_i\bar z_j$, as proved in Theorem~\ref{half} below. Since $X_1^2\ne1$, the support of the restriction of $\pi$ to this algebra contains a line $[z]\ne[e_1]$. For any even $b\in\mathcal C$ we have
+\[
+ b([gz])=b([ge_1])\qquad(g\in U_N).
+\]
+Indeed $\Delta b$ has even second leg in $\mathcal C$, so evaluation there at $[z]$ gives the same answer as at $[e_1]$. On the first leg use the upper left entry of the matrix model over $U_N$. On $x_ix_j$ this gives exactly $(gz)_i\overline{(gz)_j}$, and the formula extends to even polynomials.
+
+The right stabilizer in $U_N$ of the function $g\to b([ge_1])$ contains $U_{N-1}$ and any $k$ with $ke_1=z$. Lemma~\ref{subgroups} makes this stabilizer all of $U_N$. Thus every even $b\in\mathcal C$ is constant, proving the assertion.
+\end{proof}
+
+At $N=2$ the free and half-liberated circles coincide, since each square is $1$ minus the other square and therefore central. For the classical circle the answer is different. For instance a rotation through $\pi/3$ and the stabilizer of $e_1$ generate a finite dihedral group, although $y_1=1/2$ passes the free test.
+
+Let us return to $N\ge3$. We can distinguish the $3$ integrations with just $2$ polynomials. Put
+\[
+ a=x_1x_2-x_2x_1,\qquad b=x_1x_2x_3-x_3x_2x_1 .
+\]
+On the classical sphere both $a$ and $b$ vanish. On the half-liberated sphere $b=0$, whereas $a\ne0$, as is seen by taking $z=(1,i,0,\ldots,0)/\sqrt2$. On the free sphere $b\ne0$. Indeed take the diagonal matrix of the canonical involutions $g_i$ in the free product of $N$ copies of $\mathbb Z_2$, and multiply it on the right by a real orthogonal matrix with first column $(1,\ldots,1)/\sqrt N$. Then $b$ goes to
+\[
+ N^{-3/2}(g_1g_2g_3-g_3g_2g_1)\ne0 .
+\]
+Haar integration is faithful on the respective polynomial algebras. Thus the vanishing patterns of the integrals of $a^*a,b^*b$ distinguish all 3 spaces. The point alone gives the same answer, zero, in all 3 cases.
+
+In particular the reconstruction of $L^\infty(X)$ by the GNS construction from the limiting moments uses the action. We would like to know when the data needed for this construction can themselves be recovered from matrices.
+
+\section{Affine relations and saturation}
+
+For the affine homogeneous spaces, inner faithfulness can be formulated directly in terms of the coordinates of the model, and of the intertwiners of $G$. Given a colored word $k$, denote by $x^{(k)}$ the column with entries $x_{j_1}^{k_1}\ldots x_{j_s}^{k_s}$, with the convention $x^{(\emptyset)}=1$, and similarly for $p^{(k)}$. For a finite set $D$ of colored words put
+\[
+ z_D=\bigoplus_{k\in D}x^{(k)},\qquad
+ p_D=\bigoplus_{k\in D}p^{(k)},\qquad
+ U_D=\bigoplus_{k\in D}u^{\otimes k}.
+\]
+For $X=X_{G,I}^{min}$ we have $x=up$ with $p$ real, so $z_D=U_Dp_D$, and the entries of the vectors $z_D$ span $\mathcal B$. For $T\in End(U_D)$ the relation $Tz_D=Tp_D$ holds at the base point, and we call it the affine relation of type $T$.
+
+\begin{lem}\label{affrel}
+Let $Q$ be the orthogonal projection onto $Fix(U_D)$. For $T\in End(U_D)$ we have $Tz_D=U_DTp_D$, and the relation of type $T$ holds on $X_{G,I}^{min}$ precisely when $T(1-Q)p_D=0$. In particular the relations of type $Q$ hold on the whole space.
+\end{lem}
+\begin{proof}
+The first formula follows from $TU_D=U_DT$. Applying $h$ entrywise to $U_D$ gives $Q$, so a relation $Tz_D=Tp_D$ holding on $X_{G,I}^{min}$ gives $QTp_D=Tp_D$, that is $(1-Q)Tp_D=0$, and $T$ commutes with $Q$. Conversely, if $Tp_D$ is fixed by $U_D$, then $Tz_D=U_DTp_D=Tp_D$.
+\end{proof}
+
+The relations of type $Q$ are those defining $X_{G,I}^{max}$, as in \cite{book}. We can sharpen the identification after GNS reduction in \cite{affine}.
+
+\begin{thm}
+For $G\subset U_N^+$ and $\emptyset\ne I\subset\{1,\ldots,N\}$ we have
+\[
+ X_{G,I}^{min}=X_{G,I}^{max}
+\]
+with the minimal orbit taken inside $C^u(G)$ and the maximal realization defined by the universal relations $Qz_D=Qp_D$ on the free complex sphere.
+\end{thm}
+\begin{proof}
+The orbit map $x\to up$ is defined by Lemma~\ref{affrel}. Conversely, on the universal algebra the affine action $\Phi(x_i)=\sum_j u_{ij}\otimes x_j$ respects the sphere equations by biunitarity. It respects the other relations since $QU_D=Q$. Thus
+\[
+ (h\otimes id)\Phi(z_D)=Qz_D=Qp_D\otimes1 .
+\]
+This proves ergodicity since the entries span the polynomials. Evaluation at $p$ is a character. Proposition~\ref{orbitfull} shows that the orbit map is injective.
+\end{proof}
+
+We can therefore write $X_{G,I}$ without a qualifier. A relation with $T(1-Q)p_D\ne0$ holds at the base point but fails somewhere on the space. It may of course hold at other points as well.
+
+\begin{thm}
+A model of $X_{G,I}$, with $G\subset U_N^+$, is inner faithful precisely when each relation $Tz_D=Tp_D$ with $T\in End(U_D)$ which holds for the model holds on the whole space.
+\end{thm}
+\begin{proof}
+We first describe the column spaces. Write $U_D=\sum_sV_su_{\beta_s}V_s^*$, with isometric intertwiners $V_s$ from irreducibles $u_{\beta_s}$. The entries of $z_D=U_Dp_D$ are combinations of the entries of the columns $u_{\beta_s}V_s^*p_D$. Conversely $V_s^*z_D=u_{\beta_s}V_s^*p_D$. Thus the column space $K_\beta$ is spanned by the $V_s^*p_D$ with $\beta_s=\beta$, as $D$ varies. Taking a finite union of the sets of words, we can write any vector in this span as $Sp_D$ with $S\in Hom(U_D,u_\beta)$.
+
+Suppose that the model satisfies $Tz_D=Tp_D$, with $T(1-Q)p_D\neq0$. The relations of type $TQ$ hold on the whole space, so the model also satisfies the relation of type $T(1-Q)$. Thus $\xi=T(1-Q)p_D$ is a nonzero vector orthogonal to $Fix(U_D)$, with $\pi(U_D\xi)=\xi\otimes1$. The vectors $V_s^*\xi$ belong to the column spaces $K_{\beta_s}$ and satisfy the same equation, and since $\xi$ is orthogonal to the fixed vectors, one of them is nonzero, with $u_{\beta_s}$ nontrivial. Thus the model is not inner faithful, by Theorem~\ref{integral}.
+
+Conversely, let $\eta=Sp_D\in K_\beta$ be nonzero, with $u_\beta$ nontrivial and $\pi(u_\beta\eta)=\eta\otimes1$. Put $T=S^*S\in End(U_D)$. Then
+\[
+ \pi(Tz_D)=S^*\pi(u_\beta\eta)=S^*\eta\otimes1=Tp_D\otimes1.
+\]
+But $S^*\eta\ne0$ since $S$ maps onto the irreducible $u_\beta$, and $S^*\eta$ is orthogonal to the fixed vectors. Thus this relation fails on $X_{G,I}$.
+\end{proof}
+
+We turn now to a different question. Instead of testing the model with the intertwiners of a given group, can we recover a tensor category by collecting all the relations on a given space? The following spaces were considered in \cite{book}.
+
+\begin{defn}
+For $X\subset S^{N-1}_{\mathbb C,+}$ let $F_{X,I}(k,l)$ consist of the numerical matrices $T$ satisfying
+\[
+ \sum_{i,j}T_{ij}x^{(l)}_i(x^{(k)}_j)^*
+ =\sum_{i,j}T_{ij}p^{(l)}_i\overline{p^{(k)}_j}\,1 .
+\]
+Here $i,j$ are strings of lengths $|l|,|k|$, respectively. Saturation requires these spaces to form a tensor category and their relations to present $X$.
+\end{defn}
+
+It is important that this definition takes all the relations of the indicated form. Starting with a tensor category and using its relations to present a space is a different procedure. The following computation settles the converse question about saturation.
+
+\begin{thm}
+Let $N\ge2$. If the spaces $F_{X,I}(k,l)$ are closed under composition, then $x_i=p_i1$ for every $i$. In particular the only nonempty $I$-saturated space is the distinguished point.
+\end{thm}
+\begin{proof}
+Put $R=\sum_i e_i\otimes e_i$ and consider the numerical operator
+\[
+ T(v)=R\otimes v-v\otimes R
+\]
+from the one-letter word $1$ to the word $1*1$. Each column $Te_j$, viewed as a map from the empty word, belongs to $F_{X,I}(\emptyset,1*1)$. Indeed its polynomial is
+\[
+ \left(\sum_i x_ix_i^*\right)x_j-x_j\left(\sum_i x_i^*x_i\right)=0
+\]
+on the whole free sphere, and the same holds at $p$. Moreover $T^*$ belongs to $F_{X,I}(1*1,1)$. Its relation is obtained by multiplying the adjoint of the preceding identity on the left by $x_j$ and summing over $j$.
+
+The 2 summands in $T$ have squared norm operator $N1_N$, and each mixed contraction is $1_N$. Thus $T^*T=2(N-1)1_N$. Composition gives $2(N-1)e_j\in F_{X,I}(\emptyset,1)$ for every $j$. These are exactly the equations $x_j=p_j1$ after division. At the point all matrices are allowed, and the linear equations already present the point.
+\end{proof}
+
+In particular no affine homogeneous space other than a point is $I$-saturated. This answers negatively the question in \cite{book}, whether the spaces presented by the relations coming from a tensor category are $I$-saturated.
+
+There is a way of using the relations which avoids this collapse. A group acting on a space must preserve the space of relations. Individual relations can be moved by the group. In particular a kernel of dimension $N$ need not supply $N$ fixed vectors.
+
+For a finite set $D$ of words, including the empty word if desired, consider the vector $z_D$ and the representation $U_D$ of $U_N^+$ as at the beginning of this section, and put
+\[
+ L_D=\{c\mid c^*z_D=0\},\qquad P_D=Proj_{L_D}.
+\]
+Allowing direct sums here keeps the relations between words of different lengths.
+
+\begin{prop}
+For a universally presented algebraic submanifold $X$ of the free complex sphere, its largest affine quantum symmetry group is obtained by imposing
+\[
+ (P_D\otimes1)U_D=U_D(P_D\otimes1)
+\]
+for all finite $D$. Equivalently one can generate a rigid tensor category using these projections on direct sums.
+\end{prop}
+\begin{proof}
+An affine action gives $\Phi(z_D)=U_D(1\otimes z_D)$ in matrix notation. Hence $P_D U_D(1-P_D)=0$, since the numerical vectors obtained by slicing $z_D$ span $L_D^\perp$. Applying the antipode, which takes each representation matrix to its inverse, and then taking adjoints gives the other off-diagonal block zero.
+
+Conversely the commutation relations are intertwiner relations, so define a compact quantum subgroup by \cite{tannaka}. They imply $P_D U_D(1\otimes z_D)=0$. Every polynomial relation is a numerical linear combination of words in some $z_D$. All these relations are therefore preserved, and the universal property gives the action. Coassociativity follows on the generators, and the polynomial counit and antipode give the usual density condition.
+\end{proof}
+
+When $p\in X$, this action has an injective orbit map at $p$ precisely when it is ergodic. Indeed an injective orbit map sends fixed elements to scalars, and the converse follows from Proposition~\ref{orbitfull}.
+
+This recovers symmetries from the equations of the whole space, in the spirit of the quantum isometry groups in \cite{bg,goswami,gbh}. Substituting $\pi(x_i)$ in place of $x_i$ may introduce new equations. At a single point the procedure will simply recover its stabilizer. For duality with the acting group given in advance, the module categories of De Commer and Yamashita \cite{dy} provide a different setting.
+
+\section{Half-liberated and cyclic models}
+
+The matrix model of $S^{N-1}_{\mathbb R,*}$ suggests doing without the marking. Write $s$ for the implementing involution of complex conjugation on the classical complex sphere. In $C(S^{N-1}_{\mathbb C})\rtimes\mathbb Z_2$ the coordinates are $x_i=z_i s$. We are given the $x_i$, with neither $z_i$ nor $s$ specified. However
+\[
+ x_ix_j=z_i\bar z_j,\qquad x_i(x_jx_k)=(x_kx_j)x_i,
+\]
+so the products give projective coordinates and crossing them with an odd generator implements conjugation.
+
+We recall the precise result of Bichon \cite{bichon}, in a form adapted to a model. A symmetric quotient is one on which simultaneous change of sign of the coordinates is defined.
+
+\begin{thm}\label{half}
+Let $X_i=\pi(x_i)$ be any model of the half-liberated real sphere. Then $D=C^*(X_iX_j\mid i,j\le N)$ is the algebra of a closed conjugation invariant subspace $Y\subset P^{N-1}_{\mathbb C}$. Both the points and the conjugation can be read from the matrices, by
+\[
+ \chi\to(\chi(X_iX_j))_{ij},\qquad
+ \sigma(d)=\sum_i X_i d X_i\quad(d\in D).
+\]
+The least symmetric quotient through which $\pi$ factors is the algebra generated by $z_is$ inside $C(\widetilde Y)\rtimes\mathbb Z_2$, where $\widetilde Y$ is the inverse image of $Y$ on the complex unit sphere.
+\end{thm}
+\begin{proof}
+First work in the universal sphere algebra. The products $x_ix_j$ and $x_kx_l$ commute, by applying the half-commutations twice. The matrix $(x_ix_j)$ is a self-adjoint projection of trace one by the sphere relation. Thus the even algebra, generated by these products, is a quotient of $C(P^{N-1}_{\mathbb C})$. The representation $x_i\to z_i s$ exhibits every rank-one projection $zz^*$, and so is faithful on the even algebra. It respects the sign change, given in the target by $s\to-s$. Averaging over the 2 signs is faithful on positive elements, so the representation is faithful on the whole algebra.
+
+For a general model the same projections give a closed subset $Y$ of projective space. If $d=X_jX_k$ then $X_i d=X_kX_jX_i$ for every $i$. The formula for $\sigma$ therefore interchanges $X_jX_k$ and $X_kX_j$. By induction on the number of factors, $X_i d=\sigma(d)X_i$ for every even polynomial $d$ and every $i$. Hence $\sigma(d_1d_2)=\sum_iX_id_1d_2X_i=\sigma(d_1)\sigma(d_2)$, first on polynomials and then by continuity. It is an involutive $*$-automorphism. On rank-one projections it gives complex conjugation.
+
+Write $\gamma$ for the sign change and $I=\ker\pi$. The largest sign invariant ideal contained in $I$ is $I\cap\gamma(I)$. Hence the least symmetric image is the image of $\pi\oplus\pi\gamma$. Its kernel on the even algebra consists exactly of the functions vanishing on $Y$. The representation obtained by restricting $z_i s$ to $\widetilde Y$ has the same even kernel and is equivariant. Equivariant maps with the same even kernel have the same kernel, since membership of $a$ is tested by the even part of $a^*a$. This proves the assertion.
+\end{proof}
+
+In particular we can construct a surrounding crossed product by taking the unit vectors on the lines found by the model. The requirement of taking whole circles matters. For a real point $e_2$ the projective spectrum is a point, the symmetric image has the 2 points $\pm e_2$, and the inverse image of the projective spectrum on the complex sphere is a circle. These are 3 different objects.
+
+There is also a reason why looking for the missing unitary inside the coordinate algebra can be misleading.
+
+\begin{prop}
+For $N\ge2$ the odd part of $C(S^{N-1}_{\mathbb R,*})$ contains no unitary. In particular there is no crossed product by an involution inside this algebra with its given even part and grading.
+\end{prop}
+\begin{proof}
+In the realization just described, every odd word has the form $f(z)s$ with $f(wz)=wf(z)$ for $w\in\mathbb T$. This property passes to the norm closure. A unitary would give a continuous $f:S^{N-1}_{\mathbb C}\to\mathbb T$ with this property. On each circle $w\to wz$ it has degree one. But this circle contracts in the sphere, as is seen by joining $wz$ to a fixed perpendicular unit vector $v$ along $\cos(t)wz+\sin(t)v$, $0\le t\le\pi/2$. This is impossible.
+\end{proof}
+
+The same distinction occurs for the higher half-liberations of the complex sphere in \cite{models}. We first give the elementary argument which permits one to recover a graded image even when the original model does not respect the grading.
+
+\begin{prop}\label{graded}
+Let $A$ be generated by $z_1,\ldots,z_N$ with an automorphism $\gamma(z_i)=wz_i$, where $w=e^{2\pi i/K}$. For a model $Z_i=\pi(z_i)$ the least equivariant quotient through which $\pi$ factors is generated by
+\[
+ \widehat Z_i=diag(Z_i,wZ_i,\ldots,w^{K-1}Z_i).
+\]
+Its kernel is determined by the restriction of $\pi$ to the fixed algebra $A_0$, and the quotient is all of $A$ precisely when that restriction is faithful.
+\end{prop}
+\begin{proof}
+The direct sum of the maps $\pi\gamma^j$ has kernel $\bigcap_{j=0}^{K-1}\gamma^j(\ker\pi)$, the largest invariant ideal contained in $\ker\pi$. For $a\in A$ membership in this ideal is equivalent to
+\[
+ \pi\left(\frac1K\sum_{j=0}^{K-1}\gamma^j(a^*a)\right)=0,
+\]
+by positivity of the summands. The element in parentheses belongs to $A_0$.
+\end{proof}
+
+For the $K$-half-liberated sphere $S^{N-1}_{\mathbb C,K}$ from \cite{models} the relations say that all products $z_{i_1}\ldots z_{i_K}$ commute with each other and with their adjoints, in addition to the 2 sphere relations. Let
+\[
+ P=\{v_0\otimes\ldots\otimes v_{K-1}\mid v_j\in S^{N-1}_{\mathbb C}\}
+ \subset(\mathbb C^N)^{\otimes K}.
+\]
+Here the tensor retains its phase. In particular $P$ is a space of unit pure tensors, without projectivization.
+
+By \cite{models} there is a faithful realization in $C((S^{N-1}_{\mathbb C})^K)\rtimes\mathbb Z_K$. Put $a_{ij}(v)=(v_j)_i$ and use the shift $s a_{ij}s^*=a_{i,j+1}$ with indices taken modulo $K$. The realization and the corresponding matrices are
+\[
+ z_i=a_{i0}s,\qquad
+ Z_i(v)=\sum_{j=0}^{K-1}(v_j)_i e_{j,j+1}.
+\]
+As shown in \cite{models}, the fixed algebra is $C(P)$, with the length $K$ words as its coordinate functions, the realization giving
+\[
+ z_{i_1}\ldots z_{i_K}=a_{i_1,0}a_{i_2,1}\ldots a_{i_K,K-1}.
+\]
+The products on the right are indeed the coordinates of the pure tensor $v_0\otimes\ldots\otimes v_{K-1}$.
+
+\begin{thm}
+Given a model $Z_i$ of $S^{N-1}_{\mathbb C,K}$, let $Y$ be the joint spectrum of the commuting normal matrices $Z_{i_1}\ldots Z_{i_K}$, taken over all indices. Then $Y\subset P$ is invariant under cyclic rotation. The least graded image is realized by the matrices $Z_i(v)$ above on all the factorizations of tensors in $Y$. It is the entire sphere precisely when $Y=P$.
+\end{thm}
+\begin{proof}
+The joint spectrum is the spectrum of the image of $C(P)$. On this algebra the rotation is given by $d\to\sum_i z_i d z_i^*$, since in the crossed product the right hand side is $sds^*$. This formula descends to the image of the model, so the kernel on $C(P)$ is rotation invariant. The inverse rotation is its $(K-1)$-st power.
+
+Restrict the crossed product realization to the inverse image of $Y$ under the pure tensor map. This set is invariant under the shift. The resulting representation respects the grading, and its kernel on $C(P)$ consists of the functions vanishing on $Y$. Proposition~\ref{graded} proves the assertion.
+\end{proof}
+
+At a single classical point $z$ the spectrum in this construction is the tensor $z^{\otimes K}$. The least graded image has coordinates $z,wz,\ldots,w^{K-1}z$. At the other extreme the whole of $P$ is needed for recovery of the sphere in this category. The support condition for graded recovery concerns all the pure tensors, whereas the fixed column criterion for integration depends on the chosen action.
+
+\section{Recovering the coefficient space}
+
+In the last $2$ constructions we recovered a space of lines or tensors from products of coordinates. To build the crossed product we then chose unit vectors on the lines, or factorizations of the tensors. We ask how much of this procedure works for arbitrary degrees.
+
+Let $\Gamma$ be a discrete group acting on a commutative algebra $B=C(Z)$, and consider $N$ coordinates $x_i=f_iu_{g_i}$ in $B\rtimes\Gamma$, with $f_i\in B$, $g_i\in\Gamma$, and with $\sum_{i:g_i=g}|f_i|^2=1$ for each $g$ in the set $S$ of degrees. Each word in the coordinates and their adjoints has a degree in $\Gamma$, and the words of degree $1$ belong to $B$.
+
+\begin{thm}\label{degreeone}
+Let $X_i=\pi(x_i)$ be a model of the algebra generated by the coordinates. The algebra $D_0$ generated by the images of the words of degree $1$ is commutative, say $D_0=C(Y)$. The formulas
+\[
+ \beta_g(d)=\sum_{i:g_i=g}X_i d X_i^*,\qquad g\in S,
+\]
+determine an action of the subgroup generated by $S$ on $D_0$. Thus the matrices and their degrees determine the space $Y$ with its action.
+\end{thm}
+\begin{proof}
+The words of degree $1$ belong to $B$, proving commutativity. For such a word $v$ and $g\in S$ we have
+\[
+ \sum_{i:g_i=g} x_i v x_i^*=\alpha_g(v),\qquad
+ \sum_{i:g_i=g} x_i^* v x_i=\alpha_{g^{-1}}(v)
+\]
+by the normalization and commutativity. The left sides are combinations of words of degree $1$. Thus this algebra is preserved by both automorphisms, and the formulas show that its kernel under the model is preserved as well. The induced maps are inverse to one another and satisfy $\beta_g\beta_h=\beta_{gh}$.
+\end{proof}
+
+For the half-liberated sphere we recover conjugation, and for $S^{N-1}_{\mathbb C,K}$ we recover the cyclic rotation. The original coefficient space $Z$, however, need not be determined, even if the $f_i$ generate $C(Z)$. Take
+\[
+ P=diag(1,1,-1,-1),\qquad Q=diag(1,-1,1,-1).
+\]
+The same odd coordinate $P$ comes from $f=1$, $u=P$ over a point, or from $f=Q$, $u=QP$ over $2$ points, with trivial $\mathbb Z_2$-action in both cases. Both crossed product representations are faithful, since all possible joint signs occur in each. The algebras have dimensions $2$ and $4$, while $Y$ is a point in both cases.
+
+Our aim is to construct a coefficient space from $Y$ and the matrices themselves. Put $H=\langle S\rangle$ and denote by $\lambda$ its left regular representation. From the matrices and their degrees form
+\[
+ a_i=X_i\otimes\lambda_{g_i},\qquad A_r=C^*(a_1,\ldots,a_N).
+\]
+Here we use the spatial tensor product. The algebra of degree $1$ in $A_r$ is $C(Y)\otimes1$, with $Y$ as in Theorem~\ref{degreeone}. The regular trace on the second factor gives a faithful expectation onto this algebra.
+
+For amenable $H$, in particular for finite $H$, we call a quotient graded when the dual $\widehat H$ acts on it by $c_i\to c_i\otimes\lambda_{g_i}$, where $c_i$ are the images of the coordinates. The original coordinate algebra has such an action, by restriction of the dual action $fu_g\to fu_g\otimes\lambda_g$ on $C(Z)\rtimes H$. Here we may replace $\Gamma$ by $H$ since the full crossed product of a subgroup embeds in the full crossed product, by induction of covariant representations. Composing with $\pi$ on the first leg gives $A_r$ as a graded quotient. The trivial character on the second leg recovers $\pi$, and the same construction starting from any graded quotient carrying $\pi$ gives a surjection onto $A_r$. Thus $A_r$ is the least graded image. For general $H$ we consider the reduced algebra $A_r$ in its own right, since the trivial character need not extend to $C^*_r(H)$. We call a map graded if it preserves each homogeneous subspace.
+
+Here is the geometric construction. Put a label $t_{h,i}\in\mathbb C$ on each edge $h\to hg_i$ of the Cayley graph, keeping distinct edges for different coordinates of the same degree. Read a word $w$ in the $x_i,x_i^*$ from left to right, using the conjugate label when traversing an edge backwards. Write $t_h(w)$ for the product of the labels along the path starting at $h$.
+
+\begin{thm}
+Let $\widetilde Y$ consist of the pairs $(y,t)$ with $y\in Y$ and
+\[
+ \sum_{i:g_i=g}|t_{h,i}|^2=1,\qquad
+ t_h(w)=\beta_h(\pi(w))(y)
+\]
+for all $h\in H$, $g\in S$ and words $w$ of degree $1$. Then $\widetilde Y$ is compact and maps onto $Y$, with each fiber a copy of $\mathbb T^{H-\{1\}}$. For the action on functions induced by the right translations
+\[
+ (y,t)\cdot k=(y\circ\beta_k,(t_{kh,i})_{h,i}),
+\]
+the assignment $a_i\to t_{1,i}u_{g_i}$ embeds $A_r$ into $C(\widetilde Y)\rtimes_r H$.
+\end{thm}
+\begin{proof}
+The equations are closed in a product of compact spaces, the labels lying in the closed unit disk. The character $y\pi$ on the original algebra of degree $1$ extends to evaluation at some $z\in Z$, by commutativity. Taking $t_{h,i}=\alpha_h(f_i)(z)$ gives the required labels, by the crossed product multiplication rule. Translation preserves the equations since $\beta_k\beta_h=\beta_{kh}$.
+
+The loops $x_ix_j^*$ with $g_i=g_j=g$ prescribe all the products $t_{h,i}\bar t_{h,j}$. Thus $2$ choices of labels over $y$ differ by a phase $r_{h,g}$ on each such group of edges. Around every loop the product of these phases, inverted on backward steps, is $1$. Indeed we can choose a nonzero label for each step by the first equation. Taking products along paths from $1$ to $h$ therefore gives well-defined phases $q_h$ with
+\[
+ q_1=1,\qquad r_{h,g}=\bar q_h q_{hg}.
+\]
+Conversely every such choice of the $q_h$ preserves the equations. This gives a continuous free transitive action of $\mathbb T^{H-\{1\}}$ on each fiber, proving the assertion by compactness.
+
+Write $b_i=t_{1,i}u_{g_i}$. A word of degree $1$ in the $b_i$ gives precisely the pullback of $\pi(w)$ from $Y$. All other words are killed by the regular expectation, just as for the $a_i$. Thus the $2$ faithful expectations agree on corresponding polynomials, with values in $C(Y)$. Composing with a faithful state on $C(Y)$ gives identical moments and faithful GNS representations, proving the embedding. Such a state exists since the algebra is generated by countably many words.
+\end{proof}
+
+For the half-liberated real sphere a label at $1$ is a unit vector on the projective line, with the other label vector given by conjugation. For the cyclic sphere the labels at the $K$ vertices give a factorization of the pure tensor. In both cases these choices conversely give all lifts, since the phase changes above are respectively one arbitrary phase and $K$ phases with product $1$.
+
+When can we dispense with the extra fibers? For $g\in S$ consider the rank-one projection
+\[
+ P_g=(X_iX_j^*)_{g_i=g_j=g}\in M_{|\{i:g_i=g\}|}(C(Y)).
+\]
+Indeed, before applying $\pi$ this is the projection onto the unit vector with entries $f_i$ of degree $g$.
+
+\begin{prop}
+There is a graded embedding $A_r\to C(Y)\rtimes_r H$ fixing $C(Y)$ precisely when each $P_g$ has a continuous unit vector $z_g$ spanning its range and these vectors can be chosen so that
+\[
+ V_g=\sum_{i:g_i=g}\bar z_{g,i}a_i
+\]
+satisfy all the group relations of $H$. Every such embedding is onto.
+\end{prop}
+\begin{proof}
+Under a graded embedding the images have the form $z_{g,i}u_g$, for $g_i=g$. The products with adjoints give $P_g=z_gz_g^*$, and $V_g$ maps to $u_g$. This gives the necessity and surjectivity.
+
+Conversely, from $P_g=z_gz_g^*$ we get $V_gV_g^*=1$ and $a_i=z_{g,i}V_g$, the latter by multiplying $P_g$ by the column of the $a_i$ of degree $g$. Thus $V_g^*V_g=\sum_{i:g_i=g}a_i^*a_i=1$. These unitaries implement $\beta_g$, by the formula in Theorem~\ref{degreeone}. If they satisfy the group relations, $d u_h\to d V_h$ gives a map of the algebraic crossed product onto a dense subalgebra of $A_r$. The faithful expectations agree as before, giving the isomorphism.
+\end{proof}
+
+Unit lifts are unique up to a continuous phase on $Y$, and these phases must be chosen compatibly with the group relations. For example let $\mathbb Z_2$ act trivially on $\mathbb T$ and consider the single odd coordinate $x=zu$ with the model $X(z)=z$. Here $Y$ is a circle with coordinate $d=X^2$, the action is trivial and the line projection is $1$. To obtain an involution from $a=X\otimes\lambda_s$, where $s$ is the generator of $\mathbb Z_2$, a continuous phase $f$ would have to satisfy $f(d)^2=d$. This is impossible by winding number. Thus even a trivial line need not allow the removal of the extra fiber.
+
+\hypersetup{linkcolor=black,citecolor=black,urlcolor=black}
+\begin{thebibliography}{99}
+\phantomsection\addcontentsline{toc}{section}{References}
+\bibitem{andrus} N. Andruskiewitsch, About finite dimensional Hopf algebras, \emph{Contemp. Math.} \textbf{294} (2002), 1-57.
+\bibitem{orth} T. Banica, Th\'eorie des repr\'esentations du groupe quantique compact libre $O(n)$, \emph{C. R. Acad. Sci. Paris S\'er. I Math.} \textbf{322} (1996), 241-244.
+\bibitem{affine} T. Banica, Tannakian duality for affine homogeneous spaces, \emph{Canad. Math. Bull.} \textbf{61} (2018), 483-494.
+\bibitem{book} T. Banica, Affine noncommutative geometry, \href{https://arxiv.org/pdf/2012.10973}{arXiv:2012.10973} (2026).
+\bibitem{fourgroup} T. Banica and J. Bichon, Quantum groups acting on 4 points, \emph{J. Reine Angew. Math.} \textbf{626} (2009), 75-114.
+\bibitem{hopf} T. Banica and J. Bichon, Hopf images and inner faithful representations, \emph{Glasg. Math. J.} \textbf{52} (2010), 677-703.
+\bibitem{models} T. Banica and J. Bichon, Matrix models for noncommutative algebraic manifolds, \emph{J. London Math. Soc.} \textbf{95} (2017), 519-540.
+\bibitem{finiteperms} Banica, Codex and Opus, Questions on finite quantum permutations, \href{https://zenodo.org/records/24695158}{zenodo:24695158} (2026).
+\bibitem{bfs} T. Banica, U. Franz and A. Skalski, Idempotent states and the inner linearity property, \emph{Bull. Polish Acad. Sci. Math.} \textbf{60} (2012), 123-132.
+\bibitem{rows} T. Banica, A. Skalski and P.M. So{\l}tan, Noncommutative homogeneous spaces: the matrix case, \emph{J. Geom. Phys.} \textbf{62} (2012), 1451-1466.
+\bibitem{halfgroup} T. Banica and R. Vergnioux, Invariants of the half-liberated orthogonal group, \emph{Ann. Inst. Fourier} \textbf{60} (2010), 2137-2164.
+\bibitem{bg} J. Bhowmick and D. Goswami, Quantum isometry groups: examples and computations, \emph{Comm. Math. Phys.} \textbf{285} (2009), 421-444.
+\bibitem{bichon} J. Bichon, Half-liberated real spheres and their subspaces, \emph{Colloq. Math.} \textbf{144} (2016), 273-287.
+\bibitem{boca} F. Boca, Ergodic actions of compact matrix pseudogroups on $C^*$-algebras, \emph{Ast\'erisque} \textbf{232} (1995), 93-109.
+\bibitem{bcf} M. Brannan, A. Chirvasitu and A. Freslon, Topological generation and matrix models for quantum reflection groups, \emph{Adv. Math.} \textbf{363} (2020), 1-31.
+\bibitem{chir} A. Chirvasitu, Relative Fourier transforms and expectations on coideal subalgebras, \emph{J. Algebra} \textbf{516} (2018), 271-297.
+\bibitem{cfk} F. Cipriani, U. Franz and A. Kula, Symmetries of L\'evy processes on compact quantum groups, their Markov semigroups and potential theory, \emph{J. Funct. Anal.} \textbf{266} (2014), 2789-2844.
+\bibitem{dfw} B. Das, U. Franz and X. Wang, Invariant Markov semigroups on quantum homogeneous spaces, \emph{J. Noncommut. Geom.} \textbf{15} (2021), 531-580.
+\bibitem{dy} K. De Commer and M. Yamashita, Tannaka-Krein duality for compact quantum homogeneous spaces. I. General theory, \emph{Theory Appl. Categ.} \textbf{28} (2013), 1099-1138.
+\bibitem{fs} U. Franz and A. Skalski, On idempotent states on quantum groups, \emph{J. Algebra} \textbf{322} (2009), 1774-1802.
+\bibitem{ftw} A. Freslon, F. Taipe and S. Wang, Classical actions of quantum permutation groups, \emph{J. Operator Theory} \textbf{94} (2025), 527-558.
+\bibitem{fv} A. Freslon and R. Vergnioux, The radial MASA in free orthogonal quantum groups, \emph{J. Funct. Anal.} \textbf{271} (2016), 2776-2807.
+\bibitem{goswami} D. Goswami, Quantum group of isometries in classical and noncommutative geometry, \emph{Comm. Math. Phys.} \textbf{285} (2009), 141-160.
+\bibitem{gbh} D. Goswami and J. Bhowmick, Quantum isometry groups, Springer (2016).
+\bibitem{higman} D.G. Higman, Intersection matrices for finite permutation groups, \emph{J. Algebra} \textbf{6} (1967), 22-42.
+\bibitem{kk} P. Kasprzak and F. Khosravi, Coideals, quantum subgroups and idempotent states, \emph{Q. J. Math.} \textbf{68} (2017), 583-615.
+\bibitem{lmr} M. Lupini, L. Man\v{c}inska and D.E. Roberson, Nonlocal games and quantum permutation groups, \emph{J. Funct. Anal.} \textbf{279} (2020), 1-44.
+\bibitem{mccold} J.P. McCarthy, Analysis for idempotent states on quantum permutation groups, \emph{Math. Phys. Anal. Geom.} \textbf{28} (2025), 1-42.
+\bibitem{mcc} J.P. McCarthy, Exotic quasi-subgroups and the ergodic theorem for random walks on compact quantum groups, \href{https://hexagonmath.org/2612.02037v1}{hexagon:2612.02037}.
+\bibitem{natale} S. Natale, Semisolvability of semisimple Hopf algebras of low dimension, \emph{Mem. Amer. Math. Soc.} \textbf{186} (2007).
+\bibitem{pr} C. Pinzari and J.E. Roberts, A duality theorem for ergodic actions of compact quantum groups on $C^*$-algebras, \emph{Comm. Math. Phys.} \textbf{277} (2008), 385-421.
+\bibitem{podles} P. Podle\'s, Symmetries of quantum spaces. Subgroups and quotient spaces of quantum $SU(2)$ and $SO(3)$ groups, \emph{Comm. Math. Phys.} \textbf{170} (1995), 1-20.
+\bibitem{tomatsu} R. Tomatsu, Compact quantum ergodic systems, \emph{J. Funct. Anal.} \textbf{254} (2008), 1-83.
+\bibitem{vaes} S. Vaes, A new approach to induction and imprimitivity results, \emph{J. Funct. Anal.} \textbf{229} (2005), 317-374.
+\bibitem{wangfree} S. Wang, Free products of compact quantum groups, \emph{Comm. Math. Phys.} \textbf{167} (1995), 671-692.
+\bibitem{wang} S. Wang, Quantum symmetry groups of finite spaces, \emph{Comm. Math. Phys.} \textbf{195} (1998), 195-211.
+\bibitem{swang} S. Wang, $L_p$-improving convolution operators on finite quantum groups, \emph{Indiana Univ. Math. J.} \textbf{65} (2016), 1609-1637.
+\bibitem{wor} S.L. Woronowicz, Compact matrix pseudogroups, \emph{Comm. Math. Phys.} \textbf{111} (1987), 613-665.
+\bibitem{tannaka} S.L. Woronowicz, Tannaka-Krein duality for compact matrix pseudogroups. Twisted $SU(N)$ groups, \emph{Invent. Math.} \textbf{93} (1988), 35-76.
+\end{thebibliography}
+\end{document}

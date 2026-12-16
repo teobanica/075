@@ -1,0 +1,6 @@
+cyclic Z_6             |G|=    6  inner faithful points: [1, 5]  criteria agree: True
+cyclic Z_7             |G|=    7  inner faithful points: [1, 2, 3, 4, 5, 6]  criteria agree: True
+dihedral D_6           |G|=   12  inner faithful points: [1, 5]  criteria agree: True
+symmetric S_5          |G|=  120  inner faithful points: [1, 2, 3, 4]  criteria agree: True
+hyperoctahedral H_3    |G|=   48  inner faithful points: [1, 2, 4, 5]  criteria agree: True
+hyperoctahedral H_4    |G|=  384  inner faithful points: [1, 2, 3, 5, 6, 7]  criteria agree: True

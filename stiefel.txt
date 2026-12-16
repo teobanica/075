@@ -1,0 +1,15 @@
+Distinct permutation frames passing the test in degree 2, by first degree with a fixed column:
+  N=2 r=1 (degrees up to 6): {4: 1}
+  N=3 r=2 (degrees up to 6): {4: 2}
+  N=4 r=2 (degrees up to 6): {None: 4, 4: 2}
+  N=4 r=3 (degrees up to 5): {4: 6}
+  N=5 r=3 (degrees up to 5): {None: 24}
+  N=5 r=4 (degrees up to 4): {4: 24}
+Boundary vector p_4(R_W x R_W) at N = 2r, for g swapping W and W^perp:
+  N=2: |xi|=0.408248, fixed: True
+  N=4: |xi|=0.966092, fixed: True
+Half-liberated fixed vectors in H_6 (pairings joining odd and even positions), N=3:
+  dimension in H_6: 1
+  r=1: intersection with K_6 has dimension 0
+  r=2: intersection with K_6 has dimension 0
+  r=3: intersection with K_6 has dimension 1

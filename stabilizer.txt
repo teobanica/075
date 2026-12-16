@@ -1,0 +1,4 @@
+N=4: H-fixed dimensions in u^k, k=1,2,3: [2, 5, 15]; formula: [2, 5, 15]
+H-fixed dimensions of u_1, u_2, u_3: 1, 0, 1
+N=5: H-fixed dimensions in u^k, k=1,2,3: [2, 5, 15]; formula: [2, 5, 15]
+H-fixed dimensions of u_1, u_2, u_3: 1, 0, 1

@@ -1,0 +1,3 @@
+8 points, 64 nonzero entries: magic and coproduct verified
+Faithful action: the entries generate the 48-dimensional algebra
+4 invariant blocks of size 2: fixing the base block kills Z2 and S4

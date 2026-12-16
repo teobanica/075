@@ -1,0 +1,3 @@
+N=4: magic, cyclicity and (34) verified; first column fixed, cubic value 1/2, tensor square gives (12).
+N=5: magic, cyclicity and (34) verified; first column fixed, cubic value 1/2, tensor square gives (12).
+N=6: magic, cyclicity and (34) verified; first column fixed, cubic value 1/2, tensor square gives (12).

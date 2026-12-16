@@ -1,0 +1,8 @@
+N=2: multiplicities f_k of u_k in C(O_N^+/O_(N-1)^+), k=1..5: [1, 1, 2, 3, 3]
+  zeta lies in H_3, is orthogonal to p_3(e_1^3), and |p_3(e_1^3)|^2 = 0.333333
+N=3: multiplicities f_k of u_k in C(O_N^+/O_(N-1)^+), k=1..5: [1, 1, 2, 4, 8]
+  zeta lies in H_3, is orthogonal to p_3(e_1^3), and |p_3(e_1^3)|^2 = 0.500000
+N=4: multiplicities f_k of u_k in C(O_N^+/O_(N-1)^+), k=1..5: [1, 1, 2, 4, 8]
+  zeta lies in H_3, is orthogonal to p_3(e_1^3), and |p_3(e_1^3)|^2 = 0.600000
+N=5: multiplicities f_k of u_k in C(O_N^+/O_(N-1)^+), k=1..4: [1, 1, 2, 4]
+  zeta lies in H_3, is orthogonal to p_3(e_1^3), and |p_3(e_1^3)|^2 = 0.666667

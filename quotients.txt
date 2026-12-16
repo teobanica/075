@@ -1,0 +1,3 @@
+D_4, Theta = <r^2, s>              |Gamma|=  8 |Theta|=4  {'total': 4, 'relative': 0, 'least': 2, 'least only': 2}
+S_4, Theta = V_4                   |Gamma|= 24 |Theta|=4  {'total': 4, 'relative': 0, 'least': 3, 'least only': 3}
+H_3, Theta = Z_2^3 (sign changes)  |Gamma|= 48 |Theta|=8  {'total': 8, 'relative': 0, 'least': 3, 'least only': 3}
